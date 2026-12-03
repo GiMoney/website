@@ -513,6 +513,7 @@
         <a href="#opensource">Open Source</a>
         <a href="#systems">Systems</a>
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#education">Education</a>
       </nav>
       <div class="nav-actions">
@@ -742,30 +743,6 @@
         </div>
         <div class="oss-foot"><span>Go · runc-v2 · Linux Runtime</span><span>View PR →</span></div>
       </a>
-
-      <a class="oss-card gs-card" href="https://github.com/GiMoney/CS4675-DistributedDataPoisoning" target="_blank" rel="noopener">
-        <div>
-          <div class="oss-top">
-            <span class="oss-repo">GiMoney/CS4675-DistributedDataPoisoning</span>
-            <span class="pr-badge research">ML Research</span>
-          </div>
-          <div class="oss-title" style="margin-top:8px;">Data Poisoning in Distributed Learning Systems</div>
-          <p class="oss-desc" style="margin-top:6px;">Evaluated label-flipping and backdoor attacks across MNIST &amp; CIFAR-10 distributed learning models with defense algorithms and interactive Plotly accuracy graphs.</p>
-        </div>
-        <div class="oss-foot"><span>Python · React · Plotly · Georgia Tech</span><span>View Repo →</span></div>
-      </a>
-
-      <a class="oss-card gs-card" href="https://github.com/GiMoney/CaptioningOnGlass-Notify" target="_blank" rel="noopener">
-        <div>
-          <div class="oss-top">
-            <span class="oss-repo">GiMoney/CaptioningOnGlass-Notify</span>
-            <span class="pr-badge research">HCI Research</span>
-          </div>
-          <div class="oss-title" style="margin-top:8px;">Captioning on Glass — Assistive Bluetooth Alerting</div>
-          <p class="oss-desc" style="margin-top:6px;">Kotlin Android-to-Google Glass Bluetooth alerting system (20 text/image alerts) supporting Georgia Tech hazard-alert research (cog.gatech.edu) with 16 participants.</p>
-        </div>
-        <div class="oss-foot"><span>Kotlin · Android · Bluetooth</span><span>View Repo →</span></div>
-      </a>
     </div>
   </section>
 
@@ -820,8 +797,8 @@
         </div>
         <div class="exp-role">Software Engineer Intern — Integrity Systems</div>
         <ul class="exp-list">
-          <li><strong>Privacy Enforcement Automation:</strong> Built Hack and Ent state machines with a privacy-policy URL crawler assessing up to <strong>5,000 Facebook apps/day</strong> and automating enforcement (warnings, app suspension, access disablement).</li>
-          <li><strong>Assessment Data Pipelines:</strong> Engineered job enqueueing and dispatch pipelines using Presto, SQL, and Hadoop to improve crawler accuracy and policy enforcement throughput.</li>
+          <li><strong>Privacy Enforcement Automation:</strong> Built <strong>Hack &amp; Ent state machines</strong> paired with a privacy-policy URL crawler to assess up to <strong>5,000 Facebook apps/day</strong>, detecting regulatory violations and automating enforcement actions (warnings, app suspension, and access disablement).</li>
+          <li><strong>Assessment Data Pipelines:</strong> Engineered job enqueueing and dispatch pipelines using <strong>Presto, SQL, and Hadoop</strong> to scale crawler accuracy, reliability, and enforcement throughput.</li>
         </ul>
       </article>
 
@@ -830,9 +807,23 @@
           <div class="exp-company">American Express</div>
           <div class="exp-date">Phoenix, AZ · 06/2021 – 08/2021</div>
         </div>
-        <div class="exp-role">Software Engineer Intern</div>
+        <div class="exp-role">Software Engineer Intern — Global Acquisitions &amp; Orchestrations</div>
         <ul class="exp-list">
-          <li><strong>Credit Decisioning ML:</strong> Cleansed <strong>1M+ records</strong> and trained an ML model predicting application outcomes (Approve/Deny/Pending) and compliance impediments across workflows processing <strong>50,000+ daily applications</strong>; won <strong>2nd place</strong> in Amex PI Hackathon.</li>
+          <li><strong>Real-Time Credit Decisioning ML:</strong> Built a machine learning workflow inside the <strong>PEGA acquisition pipeline</strong> handling <strong>50,000+ daily credit-card applications</strong> to advance a driverless acquisition process.</li>
+          <li><strong>Outcome &amp; Compliance Prediction:</strong> Led data ingestion and cleansing across <strong>1,000,000+ records</strong> and trained models predicting application outcomes (<strong>Approve / Deny / Pending</strong>), forecasting compliance impediments ahead of time, and recommending the <strong>Next Best Action</strong>.</li>
+          <li><strong>Hackathon Recognition:</strong> Won <strong>2nd place</strong> in the <strong>Amex PI Hackathon</strong> with a driverless college-card acquisition design.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card gs-card">
+        <div class="exp-top">
+          <div class="exp-company">Distracti.bl</div>
+          <div class="exp-date">Atlanta, GA · 08/2020 – 07/2021</div>
+        </div>
+        <div class="exp-role">Co-Founder &amp; CTO — Georgia Tech CREATE-X Startup</div>
+        <ul class="exp-list">
+          <li><strong>AI Focus Platform:</strong> Co-founded an AI attention-management startup — <em>"a force field for your focus time"</em> — engineering cross-platform calendar integrations for <strong>Google Calendar, Outlook, and iCal</strong>.</li>
+          <li><strong>Funding &amp; Recognition:</strong> Raised <strong>$15,000+</strong> in investments and resources, accepted into <strong>Georgia Tech's CREATE-X</strong> accelerator (featured at <a href="https://2021.previewday.archive.create-x.gatech.edu/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">CREATE-X Preview Day ↗</a>), and named an <strong>InVenture Prize semifinalist</strong>.</li>
         </ul>
       </article>
 
@@ -841,11 +832,132 @@
           <div class="exp-company">3M</div>
           <div class="exp-date">Alpharetta, GA · 05/2020 – 08/2020</div>
         </div>
-        <div class="exp-role">Software &amp; Cloud Engineer Intern</div>
+        <div class="exp-role">Software &amp; Cloud Engineer Intern — 3M Encompass Healthcare</div>
         <ul class="exp-list">
-          <li><strong>HIPAA Hospital Telemetry Platform:</strong> Integrated Angular frontend reporting for <strong>500+ hospitals</strong>, extracting MySQL metrics into Amazon Web Services (AWS) Aurora via EC2 ETL and a Liquibase OLAP star schema; served as Scrum Master for a 4-intern team.</li>
+          <li><strong>Hospital Telemetry Platform:</strong> Built a full-stack metrics monitoring solution on <strong>3M's Encompass</strong> platform collecting and analyzing <strong>HIPAA on-premise report usage</strong> across <strong>500+ hospitals</strong>.</li>
+          <li><strong>Cloud ETL &amp; OLAP Warehouse:</strong> Integrated a new <strong>Angular</strong> frontend telemetry service, safely extracted and denormalized <strong>MySQL</strong> data into <strong>Amazon Web Services (AWS) Aurora</strong> using <strong>EC2 &amp; ETL Orchestrator</strong>, and deployed an <strong>OLAP star schema</strong> with <strong>Liquibase</strong>.</li>
+          <li><strong>Agile Delivery:</strong> Served as working <strong>Scrum Master</strong> for a 4-intern team, coordinating test cases, debugging, and target releases with supervisors in TFS.</li>
         </ul>
       </article>
+
+      <article class="exp-card gs-card">
+        <div class="exp-top">
+          <div class="exp-company">Georgia Institute of Technology</div>
+          <div class="exp-date">Atlanta, GA · 2020</div>
+        </div>
+        <div class="exp-role">Undergraduate Research Assistant — HCI &amp; Embedded Sensor Labs</div>
+        <ul class="exp-list">
+          <li><strong>Google Glass Assistive Captioning (<a href="https://cog.gatech.edu/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">cog.gatech.edu ↗</a>):</strong> Built a Kotlin Android-to-Google Glass Bluetooth notification system delivering <strong>20 text and image alerts</strong> with vibration cues for hazard-alert studies with <strong>16 participants with hearing loss</strong>.</li>
+          <li><strong>mmWave Sensor Systems:</strong> Developed <strong>Arduino &amp; C</strong> firmware demos for <strong>Texas Instruments mmWave sensors</strong>, analyzed and visualized signal streams in <strong>MATLAB</strong>, and evaluated sensor applications on <strong>Ubuntu Linux</strong>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS & GRADUATE AI WORK -->
+  <section class="section" id="projects">
+    <div class="section-eyebrow gs-reveal">Projects, MSCS AI &amp; live demos</div>
+    <h2 class="section-title gs-reveal">Graduate AI, apps &amp; research.</h2>
+    <p class="section-desc gs-reveal">
+      Georgia Tech M.S. in Computer Science (AI) projects, live ML demos, startup builds, and hardware research.
+    </p>
+
+    <div class="oss-grid">
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 7637 (KBAI)</span>
+            <span class="pr-badge open">100 / 100 Score</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">ARC-AGI Autonomous Symbolic Reasoning Agent</div>
+          <p class="oss-desc" style="margin-top:6px;">Built a Python generate-and-test visual reasoning agent for ARC-AGI grids (tiling, divider-grid partitioning, flood-filled frames, color-key mapping). Solved <strong>16/16 Training D</strong> and <strong>14/16 hidden Test D</strong> (100/100 Gradescope), completing 48 puzzles in ~0.25s.</p>
+        </div>
+        <div class="oss-foot"><span>Python · Symbolic AI · Computer Vision</span><span>Georgia Tech MSCS</span></div>
+      </div>
+
+      <a class="oss-card gs-card" href="https://github.com/GiMoney/ETech" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 6460 (EdTech)</span>
+            <span class="pr-badge research">AI Companion</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Guppy — Low-Resource AI Learning Companion</div>
+          <p class="oss-desc" style="margin-top:6px;">Co-designed with HORA ATL youth for low-end Android phones and metered 2G/3G networks. Dependency-free Node.js app with Socratic AI tutoring (Groq/OpenAI API + offline guided fallback), mentor dashboard, HttpOnly sessions, and XP/streak gamification.</p>
+        </div>
+        <div class="oss-foot"><span>Node.js · Groq / OpenAI · Research Paper</span><span>View Repo →</span></div>
+      </a>
+
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 6457 (Game Design)</span>
+            <span class="pr-badge merged">Unity · C#</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">OMSCSim — 3D Semester Resource-Management Game</div>
+          <p class="oss-desc" style="margin-top:6px;">Co-developed a 3D third-person Unity/C# simulation game (Team COASTIES) balancing GPA, Cash, and Sanity across physical in-world interactions, escalating weekly deadlines, shop systems, and automated playtest playback.</p>
+        </div>
+        <div class="oss-foot"><span>C# · Unity 3D · Automated Playtesting</span><span>Georgia Tech MSCS</span></div>
+      </div>
+
+      <a class="oss-card gs-card" href="https://gimoney.github.io/" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Distributed ML Security · Live Demo</span>
+            <span class="pr-badge open">Live App</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Data Poisoning in Distributed Learning Systems</div>
+          <p class="oss-desc" style="margin-top:6px;">Evaluated label-flipping and backdoor attacks across MNIST &amp; CIFAR-10 distributed learning models, paired with defense algorithms and an interactive React + Plotly accuracy visualizer deployed live.</p>
+        </div>
+        <div class="oss-foot"><span>Python · React · Plotly · ML Security</span><span>Open Live Demo →</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://2021.previewday.archive.create-x.gatech.edu/" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech CREATE-X · Startup</span>
+            <span class="pr-badge merged">$15K+ Raised</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Distracti.bl — AI Attention Management</div>
+          <p class="oss-desc" style="margin-top:6px;">AI focus protection tool syncing across Google Calendar, Outlook, and iCal to shield deep-work blocks. Backed by Georgia Tech CREATE-X and named an InVenture Prize semifinalist.</p>
+        </div>
+        <div class="oss-foot"><span>Co-Founder &amp; CTO · Calendar APIs · AI</span><span>CREATE-X Archive →</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/GiMoney/CaptioningOnGlass-Notify" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">GiMoney/CaptioningOnGlass-Notify</span>
+            <span class="pr-badge research">HCI Research</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Captioning on Glass — Assistive Bluetooth Alerts</div>
+          <p class="oss-desc" style="margin-top:6px;">Kotlin Android-to-Google Glass Bluetooth alerting app sending 20 text/image notifications and haptic cues for Georgia Tech's Captioning on Glass lab (16 participants with hearing loss).</p>
+        </div>
+        <div class="oss-foot"><span>Kotlin · Android · Google Glass · Bluetooth</span><span>View Repo →</span></div>
+      </a>
+
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 6795 (CogSci)</span>
+            <span class="pr-badge research">Cognitive AI</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Cognitive Science-Informed Active Recall Assistant</div>
+          <p class="oss-desc" style="margin-top:6px;">Designed a computational study assistant applying Johnson-Laird mental models, retrieval practice, and metacognition to generate structured summaries, concept links, and active-recall prompts.</p>
+        </div>
+        <div class="oss-foot"><span>Cognitive Science · Active Recall · NLP</span><span>Georgia Tech MSCS</span></div>
+      </div>
+
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech · Hardware &amp; Full-Stack</span>
+            <span class="pr-badge research">Embedded &amp; Apps</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">TI mmWave Sensors &amp; Campus Full-Stack Apps</div>
+          <p class="oss-desc" style="margin-top:6px;">Built Arduino/C demos &amp; MATLAB visualizations for Texas Instruments mmWave radar sensors on Ubuntu Linux; shipped a Georgia Tech food-truck tracker (15+ trucks) and led a 4-student parking mobile app.</p>
+        </div>
+        <div class="oss-foot"><span>C · Arduino · MATLAB · SQL</span><span>Georgia Tech CS</span></div>
+      </div>
     </div>
   </section>
 
@@ -889,10 +1001,10 @@
     </div>
   </section>
 
-  <!-- EDUCATION & VENTURES -->
+  <!-- EDUCATION & HONORS -->
   <section class="section" id="education">
-    <div class="section-eyebrow gs-reveal">Education &amp; ventures</div>
-    <h2 class="section-title gs-reveal">Georgia Tech &amp; startup roots.</h2>
+    <div class="section-eyebrow gs-reveal">Education &amp; recognition</div>
+    <h2 class="section-title gs-reveal">Georgia Tech &amp; honors.</h2>
 
     <div class="bento-grid">
       <div class="bento-card span-6 gs-card">
@@ -903,19 +1015,20 @@
           <span style="color: var(--text-muted);">Expected Spring 2027 · Atlanta, GA</span>
         </p>
         <p class="bento-copy">
-          <strong>B.S. in Computer Science</strong> — People &amp; Info-Networks · <strong>3.8 / 4.0 Major GPA</strong> · Highest Honors<br />
-          <span style="color: var(--text-muted);">Aug 2019 – May 2022 · Student Government Transfer Representative</span>
+          <strong>B.S. in Computer Science</strong> — People &amp; Info-Networks · <strong>3.8 / 4.0 Major GPA</strong><br />
+          <span style="color: var(--text-muted);">Aug 2019 – May 2022 · Highest Honors</span>
         </p>
       </div>
 
       <div class="bento-card span-6 gs-card">
-        <div class="bento-tag"><span class="dot purple"></span>Startup Venture · Aug 2020 – Jul 2021</div>
-        <div class="bento-title">Distracti.bl — Co-Founder &amp; CTO</div>
-        <p class="bento-copy" style="margin-bottom: 10px;">
-          Co-founded an AI attention-management startup — <em>"a force field for your focus time"</em> — integrating Google Calendar, Outlook, and iCal.
+        <div class="bento-tag"><span class="dot amber"></span>Honors &amp; Leadership</div>
+        <div class="bento-title">Awards &amp; campus impact</div>
+        <p class="bento-copy" style="margin-bottom: 8px;">
+          <strong>2nd Place</strong> — American Express PI Hackathon (driverless credit-card acquisition)<br />
+          <strong>Semifinalist</strong> — Georgia Tech InVenture Prize · <strong>CREATE-X</strong> Funded Founder ($15K+)
         </p>
         <p class="bento-copy">
-          Raised <strong>$15,000+</strong> in funding and resources, earned <strong>Georgia Tech CREATE-X</strong> sponsorship, and reached the <strong>InVenture Prize semifinals</strong>.
+          <strong>Student Government Transfer Representative</strong> — Georgia Tech · <strong>Highest Honors</strong> (3.8 GPA)
         </p>
       </div>
     </div>
@@ -1018,7 +1131,9 @@
       { label: 'Jump to Upstream Open Source PRs', sub: 'K8s · containerd · Azure CLI', run: () => jumpTo('#opensource') },
       { label: 'Jump to Interactive Systems Deep Dive', sub: 'Architecture & NDP Simulator', run: () => jumpTo('#systems') },
       { label: 'Jump to Impact Metrics', sub: '100K+ clusters · 98.2% CI', run: () => jumpTo('#impact') },
-      { label: 'Jump to Work Experience', sub: 'Microsoft · Meta · Amex · 3M', run: () => jumpTo('#experience') },
+      { label: 'Jump to Work Experience', sub: 'Microsoft · Meta · Amex · Distracti.bl · 3M · GT', run: () => jumpTo('#experience') },
+      { label: 'Jump to Projects & Live Demos', sub: 'Distributed ML · Guppy AI · Distracti.bl · Glass', run: () => jumpTo('#projects') },
+      { label: 'Open Distributed ML Live Demo', sub: 'gimoney.github.io', run: () => window.open('https://gimoney.github.io/', '_blank') },
       { label: 'Open GitHub Profile', sub: 'github.com/GiMoney', run: () => window.open('https://github.com/GiMoney', '_blank') },
       { label: 'Open LinkedIn Profile', sub: 'linkedin.com/in/GiSuen', run: () => window.open('https://www.linkedin.com/in/GiSuen', '_blank') },
       { label: 'Toggle Dark / Light Theme', sub: 'Switch appearance', run: () => themeBtn.click() }
