@@ -478,6 +478,99 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Photo Gallery & Project Visuals */
+    .moments-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+    }
+    .photo-card {
+      position: relative; overflow: hidden; border-radius: 26px;
+      border: 1px solid var(--border); background: var(--surface);
+      cursor: zoom-in; display: flex; flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .photo-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .photo-card.span-8 { grid-column: span 8; min-height: 440px; }
+    .photo-card.span-4 { grid-column: span 4; min-height: 440px; }
+    .photo-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photo-card.booth-card img { object-position: center 22%; }
+    .photo-card:hover img { transform: scale(1.035); }
+    .photo-overlay {
+      position: absolute; inset: auto 0 0 0; padding: 22px 24px 20px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.88) 100%);
+      color: #f5f5f7; display: flex; flex-direction: column; gap: 4px;
+    }
+    .photo-kicker {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em; color: #7dd3fc;
+    }
+    .photo-caption { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+    .photo-sub { font-size: 13px; color: rgba(245,245,247,0.78); line-height: 1.4; }
+    .photo-zoom-pill {
+      position: absolute; top: 14px; right: 14px;
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(12, 12, 16, 0.62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18); color: #f5f5f7;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      opacity: 0.85; transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .photo-card:hover .photo-zoom-pill { opacity: 1; transform: scale(1.04); }
+
+    /* Visual headers inside flagship project cards */
+    .proj-media {
+      position: relative; margin: -22px -24px 16px; overflow: hidden;
+      aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border);
+      background: #0c0d12; cursor: zoom-in;
+    }
+    .proj-media.light-pad { background: #ffffff; padding: 10px 14px; }
+    .proj-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .proj-media.light-pad img { object-fit: contain; }
+    .proj-media:hover img { transform: scale(1.035); }
+    .proj-media-hint {
+      position: absolute; bottom: 10px; right: 10px;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(10, 10, 14, 0.72); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+    }
+    .oss-card { overflow: hidden; }
+    .oss-card.wide-span { grid-column: 1 / -1; }
+
+    /* Apple Frosted Lightbox Modal */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 2600;
+      background: rgba(0, 0, 0, 0.84); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      display: none; align-items: center; justify-content: center; padding: 28px;
+    }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-frame {
+      position: relative; max-width: 1080px; width: 100%;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .lightbox-img {
+      max-width: 100%; max-height: 76vh; border-radius: 20px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255,255,255,0.14); object-fit: contain; background: #0a0a0e;
+    }
+    .lightbox-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      width: 100%; max-width: 900px; padding: 12px 18px; border-radius: 16px;
+      background: rgba(24, 24, 30, 0.88); border: 1px solid rgba(255,255,255,0.14); color: #f5f5f7;
+    }
+    .lightbox-cap { font-size: 14px; line-height: 1.4; color: #f5f5f7; }
+    .lightbox-controls { display: flex; gap: 8px; flex-shrink: 0; }
+    .lb-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08); color: #fff; font-family: var(--font-mono);
+      font-size: 12px; cursor: pointer; transition: background 0.18s ease;
+    }
+    .lb-btn:hover { background: rgba(41, 151, 255, 0.35); border-color: #2997ff; }
+
     /* Footer */
     .footer-card { max-width: 1120px; margin: 0 auto 64px; padding: 0 24px; }
     .cta-panel {
@@ -491,7 +584,8 @@
 
     @media (max-width: 900px) {
       .nav-links, .cmd-btn { display: none; }
-      .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+      .span-4, .span-5, .span-6, .span-7, .span-8, .photo-card.span-8, .photo-card.span-4 { grid-column: span 12; }
+      .photo-card.span-8, .photo-card.span-4 { min-height: 320px; }
       .showcase-stage, .oss-grid, .now-grid { grid-template-columns: 1fr; }
       .portrait-frame { width: 120px; height: 120px; }
       .hero-strip { grid-template-columns: repeat(2, 1fr); }
@@ -509,6 +603,7 @@
       </a>
       <nav class="nav-links">
         <a href="#now">Now</a>
+        <a href="#moments">Moments</a>
         <a href="#impact">Impact</a>
         <a href="#opensource">Open Source</a>
         <a href="#systems">Systems</a>
@@ -611,6 +706,37 @@
           <button class="term-chip" data-cmd="contact">contact</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- IN THE FIELD / KUBECON & TEAM PHOTOS -->
+  <section class="section" id="moments">
+    <div class="section-eyebrow gs-reveal">In the field &amp; community</div>
+    <h2 class="section-title gs-reveal">Shipping with the cloud-native community.</h2>
+    <p class="section-desc gs-reveal">
+      Representing Microsoft Azure Kubernetes Service (AKS) at KubeCon + CloudNativeCon North America in Atlanta — demoing live cluster automation and meeting engineers across the Kubernetes ecosystem.
+    </p>
+
+    <div class="moments-grid">
+      <figure class="photo-card span-8 gs-card" data-lightbox="images/kubecon-team.jpg" data-caption="Microsoft Azure &amp; AKS engineering team at KubeCon + CloudNativeCon North America 2025 (Atlanta, GA).">
+        <img src="images/kubecon-team.jpg" alt="Microsoft Azure and AKS team at KubeCon North America 2025 in Atlanta" loading="lazy" />
+        <span class="photo-zoom-pill">↗ Expand</span>
+        <figcaption class="photo-overlay">
+          <span class="photo-kicker">KubeCon + CloudNativeCon NA · Atlanta</span>
+          <div class="photo-caption">Microsoft Azure &amp; AKS Engineering Team</div>
+          <div class="photo-sub">Building a stronger cloud-native community together at the Microsoft Azure booth.</div>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card booth-card span-4 gs-card" data-lightbox="images/kubecon-booth.jpg" data-caption="Gi Suen presenting AKS Automatic Overview at the Microsoft 'Build with Azure' booth, KubeCon NA 2025.">
+        <img src="images/kubecon-booth.jpg" alt="Gi Suen at the Microsoft Build with Azure KubeCon booth presenting AKS Automatic Overview" loading="lazy" />
+        <span class="photo-zoom-pill">↗ Expand</span>
+        <figcaption class="photo-overlay">
+          <span class="photo-kicker">Build with Azure · Live Booth Demo</span>
+          <div class="photo-caption">AKS Automatic Overview</div>
+          <div class="photo-sub">Walking customers &amp; maintainers through AKS control-plane automation live on the expo floor.</div>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -865,6 +991,10 @@
     <div class="oss-grid">
       <div class="oss-card gs-card" style="cursor: default;">
         <div>
+          <div class="proj-media" data-lightbox="images/project-arc-agi.png" data-caption="CS 7637 ARC-AGI Symbolic Reasoning Agent — actual Milestone D puzzles (4b6b68e5 &amp; 2546ccf6) solved by Gi's agent (16/16 Training D, 14/16 hidden Test D, 100/100 Gradescope).">
+            <img src="images/project-arc-agi.png" alt="ARC-AGI Symbolic Reasoning Agent input and solved output grids" loading="lazy" />
+            <span class="proj-media-hint">↗ View grids</span>
+          </div>
           <div class="oss-top">
             <span class="oss-repo">Georgia Tech MSCS · CS 7637 (KBAI)</span>
             <span class="pr-badge open">100 / 100 Score</span>
@@ -875,8 +1005,12 @@
         <div class="oss-foot"><span>Python · Symbolic AI · Computer Vision</span><span>Georgia Tech MSCS</span></div>
       </div>
 
-      <a class="oss-card gs-card" href="https://github.com/GiMoney/ETech" target="_blank" rel="noopener">
+      <div class="oss-card gs-card" style="cursor: default;">
         <div>
+          <div class="proj-media light-pad" data-lightbox="images/project-guppy.jpg" data-caption="Guppy (CS 6460) — all five mobile screens co-designed with HORA ATL youth: (a) Home, (b) Socratic AI Chat, (c) Lesson, (d) Progress, and (e) Mentor Dashboard.">
+            <img src="images/project-guppy.jpg" alt="Guppy mobile-first AI learning companion five screens" loading="lazy" />
+            <span class="proj-media-hint">↗ View 5 screens</span>
+          </div>
           <div class="oss-top">
             <span class="oss-repo">Georgia Tech MSCS · CS 6460 (EdTech)</span>
             <span class="pr-badge research">AI Companion</span>
@@ -884,31 +1018,51 @@
           <div class="oss-title" style="margin-top:8px;">Guppy — Low-Resource AI Learning Companion</div>
           <p class="oss-desc" style="margin-top:6px;">Co-designed with HORA ATL youth for low-end Android phones and metered 2G/3G networks. Dependency-free Node.js app with Socratic AI tutoring (Groq/OpenAI API + offline guided fallback), mentor dashboard, HttpOnly sessions, and XP/streak gamification.</p>
         </div>
-        <div class="oss-foot"><span>Node.js · Groq / OpenAI · Research Paper</span><span>View Repo →</span></div>
-      </a>
+        <div class="oss-foot"><span>Node.js · Groq / OpenAI · Research Paper</span><a href="https://github.com/GiMoney/ETech" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">View Repo →</a></div>
+      </div>
 
       <div class="oss-card gs-card" style="cursor: default;">
         <div>
+          <div class="proj-media" data-lightbox="images/project-omscsim.jpg" data-caption="OMSC(S-im) (CS 6457 Video Game Design) — 3D third-person student simulation balancing GPA, Cash, and Sanity (Team Coasties; Gi owned HUD, Menus, Tutorial, Audio &amp; Polish).">
+            <img src="images/project-omscsim.jpg" alt="OMSCSim 3D Unity semester resource-management game cover" loading="lazy" />
+            <span class="proj-media-hint">↗ View pitch</span>
+          </div>
           <div class="oss-top">
             <span class="oss-repo">Georgia Tech MSCS · CS 6457 (Game Design)</span>
             <span class="pr-badge merged">Unity · C#</span>
           </div>
           <div class="oss-title" style="margin-top:8px;">OMSCSim — 3D Semester Resource-Management Game</div>
-          <p class="oss-desc" style="margin-top:6px;">Co-developed a 3D third-person Unity/C# simulation game (Team COASTIES) balancing GPA, Cash, and Sanity across physical in-world interactions, escalating weekly deadlines, shop systems, and automated playtest playback.</p>
+          <p class="oss-desc" style="margin-top:6px;">Co-developed a 3D third-person Unity/C# simulation game (Team COASTIES) balancing GPA, Cash, and Sanity across physical in-world interactions, escalating weekly deadlines, and HUD/menus/tutorial/audio systems with automated playtesting.</p>
         </div>
-        <div class="oss-foot"><span>C# · Unity 3D · Automated Playtesting</span><span>Georgia Tech MSCS</span></div>
+        <div class="oss-foot"><span>C# · Unity 3D · HUD &amp; Systems</span><span>Georgia Tech MSCS</span></div>
       </div>
 
-      <a class="oss-card gs-card" href="https://gimoney.github.io/" target="_blank" rel="noopener">
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="proj-media" data-lightbox="images/project-unity3d.jpg" data-caption="CS 6457 Unity 3D Physics &amp; Kinematics Sandbox — custom rigidbody dynamics, obstacle kinematics, boost/jump controls, and real-time HUD built in Unity &amp; C#.">
+            <img src="images/project-unity3d.jpg" alt="Unity 3D physics and kinematics sandbox screenshot" loading="lazy" />
+            <span class="proj-media-hint">↗ View 3D scene</span>
+          </div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 6457 (Unity 3D)</span>
+            <span class="pr-badge merged">Physics · C#</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">3D Unity Physics &amp; Interactive Sandbox</div>
+          <p class="oss-desc" style="margin-top:6px;">Engineered a playable 3D Unity physics environment featuring rigidbody momentum, moving obstacles, ramps, projectile launchers, boost/jump mechanics, and real-time HUD telemetry in C#.</p>
+        </div>
+        <div class="oss-foot"><span>Unity 3D · C# · Rigidbody Physics</span><span>Georgia Tech MSCS</span></div>
+      </div>
+
+      <a class="oss-card gs-card" href="https://github.com/GiMoney/CS4675-DistributedDataPoisoning" target="_blank" rel="noopener">
         <div>
           <div class="oss-top">
-            <span class="oss-repo">Distributed ML Security · Live Demo</span>
-            <span class="pr-badge open">Live App</span>
+            <span class="oss-repo">Georgia Tech · CS 4675 (Distributed ML)</span>
+            <span class="pr-badge open">ML Security</span>
           </div>
           <div class="oss-title" style="margin-top:8px;">Data Poisoning in Distributed Learning Systems</div>
-          <p class="oss-desc" style="margin-top:6px;">Evaluated label-flipping and backdoor attacks across MNIST &amp; CIFAR-10 distributed learning models, paired with defense algorithms and an interactive React + Plotly accuracy visualizer deployed live.</p>
+          <p class="oss-desc" style="margin-top:6px;">Evaluated label-flipping and backdoor attacks across MNIST &amp; CIFAR-10 distributed learning models, paired with defense algorithms and an interactive React + Plotly accuracy visualizer.</p>
         </div>
-        <div class="oss-foot"><span>Python · React · Plotly · ML Security</span><span>Open Live Demo →</span></div>
+        <div class="oss-foot"><span>Python · React · Plotly · ML Security</span><span>View Repo →</span></div>
       </a>
 
       <a class="oss-card gs-card" href="https://2021.previewday.archive.create-x.gatech.edu/" target="_blank" rel="noopener">
@@ -947,7 +1101,7 @@
         <div class="oss-foot"><span>Cognitive Science · Active Recall · NLP</span><span>Georgia Tech MSCS</span></div>
       </div>
 
-      <div class="oss-card gs-card" style="cursor: default;">
+      <div class="oss-card wide-span gs-card" style="cursor: default;">
         <div>
           <div class="oss-top">
             <span class="oss-repo">Georgia Tech · Hardware &amp; Full-Stack</span>
@@ -1065,6 +1219,21 @@
     </div>
   </div>
 
+  <!-- APPLE FROSTED LIGHTBOX -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-frame">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <div class="lightbox-cap" id="lightboxCap"></div>
+        <div class="lightbox-controls">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous image">← Prev</button>
+          <button class="lb-btn" id="lbNext" aria-label="Next image">Next →</button>
+          <button class="lb-btn" id="lbClose" aria-label="Close viewer">Esc ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Copied gsuen961@gmail.com</div>
 
   <script>
@@ -1128,12 +1297,13 @@
     const COMMANDS = [
       { label: 'Download Resume (PDF)', sub: 'Dec 2026 · 1-page ATS', run: () => window.open('Gi_Suen_Resume_Dec_2026.pdf', '_blank') },
       { label: 'Copy Email Address', sub: 'gsuen961@gmail.com', run: copyEmail },
+      { label: 'Jump to KubeCon & Team Photos', sub: 'Microsoft Azure AKS · Atlanta', run: () => jumpTo('#moments') },
       { label: 'Jump to Upstream Open Source PRs', sub: 'K8s · containerd · Azure CLI', run: () => jumpTo('#opensource') },
       { label: 'Jump to Interactive Systems Deep Dive', sub: 'Architecture & NDP Simulator', run: () => jumpTo('#systems') },
       { label: 'Jump to Impact Metrics', sub: '100K+ clusters · 98.2% CI', run: () => jumpTo('#impact') },
       { label: 'Jump to Work Experience', sub: 'Microsoft · Meta · Amex · Distracti.bl · 3M · GT', run: () => jumpTo('#experience') },
       { label: 'Jump to Projects & Live Demos', sub: 'Distributed ML · Guppy AI · Distracti.bl · Glass', run: () => jumpTo('#projects') },
-      { label: 'Open Distributed ML Live Demo', sub: 'gimoney.github.io', run: () => window.open('https://gimoney.github.io/', '_blank') },
+      { label: 'Open Distributed ML Repo', sub: 'CS 4675 · GitHub', run: () => window.open('https://github.com/GiMoney/CS4675-DistributedDataPoisoning', '_blank') },
       { label: 'Open GitHub Profile', sub: 'github.com/GiMoney', run: () => window.open('https://github.com/GiMoney', '_blank') },
       { label: 'Open LinkedIn Profile', sub: 'linkedin.com/in/GiSuen', run: () => window.open('https://www.linkedin.com/in/GiSuen', '_blank') },
       { label: 'Toggle Dark / Light Theme', sub: 'Switch appearance', run: () => themeBtn.click() }
@@ -1191,6 +1361,43 @@
         else if (e.key === 'Enter' && filteredCmds[selIdx]) { e.preventDefault(); const item = filteredCmds[selIdx]; closeCmd(); item.run(); }
       }
     });
+
+    // Interactive Apple Lightbox Viewer for all gallery & project visuals
+    (function initLightbox() {
+      const triggers = Array.from(document.querySelectorAll('[data-lightbox]'));
+      const backdrop = document.getElementById('lightboxBackdrop');
+      const imgEl = document.getElementById('lightboxImg');
+      const capEl = document.getElementById('lightboxCap');
+      if (!backdrop || !triggers.length) return;
+      let curIdx = 0;
+
+      function showAt(i) {
+        curIdx = (i + triggers.length) % triggers.length;
+        const el = triggers[curIdx];
+        imgEl.src = el.getAttribute('data-lightbox');
+        imgEl.alt = el.getAttribute('data-caption') || '';
+        capEl.textContent = `${curIdx + 1} / ${triggers.length} · ${el.getAttribute('data-caption') || ''}`;
+        backdrop.classList.add('open');
+      }
+      function closeLb() { backdrop.classList.remove('open'); }
+
+      triggers.forEach((el, i) => {
+        el.addEventListener('click', e => {
+          if (e.target.closest('a')) return;
+          showAt(i);
+        });
+      });
+      document.getElementById('lbPrev').addEventListener('click', () => showAt(curIdx - 1));
+      document.getElementById('lbNext').addEventListener('click', () => showAt(curIdx + 1));
+      document.getElementById('lbClose').addEventListener('click', closeLb);
+      backdrop.addEventListener('click', e => { if (e.target === backdrop) closeLb(); });
+      window.addEventListener('keydown', e => {
+        if (!backdrop.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') showAt(curIdx - 1);
+        else if (e.key === 'ArrowRight') showAt(curIdx + 1);
+      });
+    })();
 
     (function initCanvas() {
       const canvas = document.getElementById('cluster-canvas');
