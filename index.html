@@ -4,1021 +4,607 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gi Suen | Distributed Systems &amp; Kubernetes Engineer</title>
-  <meta name="description" content="Gi Suen, Software Engineer on Microsoft Azure Kubernetes Service and upstream Kubernetes and containerd contributor. Georgia Tech MSCS (AI)." />
+  <meta name="description" content="Gi Suen, Software Engineer at Microsoft (Azure Kubernetes Service) and upstream Kubernetes and containerd contributor. Georgia Tech MSCS (AI)." />
   <meta property="og:title" content="Gi Suen | Distributed Systems &amp; Kubernetes Engineer" />
-  <meta property="og:description" content="Software Engineer on Microsoft AKS building cluster disaster recovery, node-lifecycle safeguards, and upstream container live migration." />
+  <meta property="og:description" content="Software Engineer building Kubernetes control planes across 100,000+ clusters and contributing upstream to Kubernetes and containerd." />
   <meta property="og:image" content="images/profile.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Apple-style motion stack: GSAP 3 + ScrollTrigger + Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 
   <style>
     :root {
-      --bg: #0c0d10;
-      --surface: #14161b;
-      --surface-alt: #1b1e25;
-      --border: #262a33;
-      --border-strong: #3a404e;
-      --text: #f2f4f8;
-      --text-secondary: #b2b9c7;
-      --text-muted: #8b93a3;
-      --accent: #6ea8fe;
-      --accent-btn: #2563eb;
-      --accent-btn-hover: #1d4ed8;
-      --accent-soft: rgba(110, 168, 254, 0.14);
-      --ok: #34c77b;
-      --ok-soft: rgba(52, 199, 123, 0.14);
-      --warn: #e05d5d;
-      --warn-soft: rgba(224, 93, 93, 0.14);
-      --nav-bg: rgba(12, 13, 16, 0.88);
-      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-      --r-sm: 6px;
-      --r-md: 10px;
-      --r-lg: 14px;
+      --bg: #000000;
+      --bg-elevated: #0a0a0d;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --surface-strong: rgba(22, 22, 26, 0.88);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --text: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-muted: #6e6e73;
+      --accent: #2997ff;
+      --accent-glow: rgba(41, 151, 255, 0.34);
+      --teal: #30d158;
+      --purple: #bf5af2;
+      --amber: #ffd60a;
+      --coral: #ff453a;
+      --nav-bg: rgba(10, 10, 12, 0.72);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+      --radius: 26px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
     }
 
     [data-theme="light"] {
-      --bg: #f7f7f5;
-      --surface: #ffffff;
-      --surface-alt: #efefe9;
-      --border: #ddddda;
-      --border-strong: #b8b8b2;
-      --text: #14161a;
-      --text-secondary: #424854;
-      --text-muted: #5d6472;
-      --accent: #1d5fd6;
-      --accent-btn: #1d5fd6;
-      --accent-btn-hover: #1649a8;
-      --accent-soft: rgba(29, 95, 214, 0.10);
-      --ok: #15803d;
-      --ok-soft: rgba(21, 128, 61, 0.10);
-      --warn: #b91c1c;
-      --warn-soft: rgba(185, 28, 28, 0.10);
-      --nav-bg: rgba(247, 247, 245, 0.90);
+      --bg: #fbfbfd;
+      --bg-elevated: #f2f2f7;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-hover: rgba(255, 255, 255, 0.98);
+      --surface-strong: rgba(255, 255, 255, 0.96);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.18);
+      --text: #1d1d1f;
+      --text-secondary: #515154;
+      --text-muted: #6e6e73;
+      --accent: #0071e3;
+      --accent-glow: rgba(0, 113, 227, 0.22);
+      --teal: #15803d;
+      --purple: #7e22ce;
+      --amber: #b45309;
+      --coral: #dc2626;
+      --nav-bg: rgba(251, 251, 253, 0.78);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.62;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; font-family: var(--font-sans); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.35s ease, color 0.35s ease; }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: linear-gradient(90deg, #2997ff, #bf5af2, #30d158);
+      z-index: 1200; pointer-events: none;
     }
 
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    img { display: block; max-width: 100%; }
-
-    p, li, .pr-desc, .mini-proj-desc, .photo-note, .system-desc, .section-intro {
-      text-wrap: pretty;
-    }
-
-    .container {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    /* Sticky Navigation */
+    /* Apple Liquid Glass Nav */
     .nav {
-      position: sticky;
-      top: 0;
-      z-index: 500;
+      position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 1000;
       background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1060px;
-      height: 58px;
-      margin: 0 auto;
-      padding: 0 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.015em;
-      color: var(--text);
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--text); font-weight: 600; font-size: 15px; letter-spacing: -0.02em;
     }
-    .brand:hover { text-decoration: none; }
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      align-items: center;
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px var(--teal); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 13px; font-weight: 500; transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .cmd-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-secondary); font-family: var(--font-mono); font-size: 11.5px;
+      cursor: pointer; transition: all 0.2s ease;
     }
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color 0.15s ease;
+    .cmd-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); }
+    .theme-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; display: grid; place-items: center; font-size: 14px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .theme-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); transform: scale(1.06); }
+    .pill-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-ghost {
-      height: 34px;
-      padding: 0 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .btn-ghost:hover { border-color: var(--border-strong); color: var(--text); }
-    .nav-cta {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: var(--r-sm);
-      background: var(--accent-btn);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      transition: background 0.15s ease;
-    }
-    .nav-cta:hover { background: var(--accent-btn-hover); text-decoration: none; }
+    .pill-cta:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
 
-    /* Hero: Asymmetric editorial layout */
+    /* Hero */
     .hero {
-      padding: 72px 0 64px;
-      border-bottom: 1px solid var(--border);
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 104px 24px 72px; overflow: hidden;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.75fr);
-      gap: 48px;
-      align-items: center;
+    #cluster-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 0; opacity: 0.7; pointer-events: none;
     }
-    .hero-meta {
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
+    [data-theme="light"] #cluster-canvas { opacity: 0.38; }
+    .hero-aurora {
+      position: absolute; width: 880px; height: 540px; top: 8%; left: 50%; transform: translateX(-50%);
+      background: radial-gradient(ellipse at 35% 40%, rgba(41, 151, 255, 0.24), transparent 58%),
+                  radial-gradient(ellipse at 68% 45%, rgba(191, 90, 242, 0.20), transparent 55%),
+                  radial-gradient(ellipse at 50% 72%, rgba(48, 209, 88, 0.12), transparent 55%);
+      filter: blur(66px); z-index: 0; pointer-events: none;
     }
+    .hero-content {
+      position: relative; z-index: 2; max-width: 960px;
+      text-align: center; display: flex; flex-direction: column; align-items: center;
+    }
+    .avatar-ring {
+      width: 124px; height: 124px; padding: 3px; border-radius: 50%;
+      background: linear-gradient(135deg, #2997ff, #bf5af2, #30d158);
+      margin-bottom: 22px; box-shadow: 0 20px 50px rgba(41, 151, 255, 0.3);
+    }
+    .avatar-ring img {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top;
+      display: block; background: #111; border: 3px solid var(--bg);
+    }
+    .eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+      padding: 6px 15px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 20px;
+    }
+    .eyebrow-pill strong { color: var(--text); font-weight: 600; }
     .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(36px, 5vw, 52px);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      text-wrap: balance;
-      margin-bottom: 18px;
+      font-size: clamp(44px, 7.4vw, 84px); font-weight: 700;
+      letter-spacing: -0.045em; line-height: 1.03; margin-bottom: 18px;
+      background: linear-gradient(180deg, #ffffff 25%, #a1a1aa 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero-lead {
-      font-size: 18px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      max-width: 540px;
-      margin-bottom: 26px;
+    [data-theme="light"] .hero h1 {
+      background: linear-gradient(180deg, #0f172a 20%, #475569 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+    .hero-gradient-word {
+      background: linear-gradient(90deg, #2997ff 0%, #a78bfa 50%, #30d158 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
+    .hero-sub {
+      max-width: 700px; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.46;
+      letter-spacing: -0.015em; color: var(--text-secondary); margin-bottom: 30px;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-bottom: 38px; }
     .btn-primary {
-      height: 42px;
-      padding: 0 20px;
-      border-radius: var(--r-md);
-      background: var(--accent-btn);
-      color: #ffffff;
-      border: 1px solid transparent;
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.15s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 23px; border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 15px; font-weight: 600; text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
     }
-    .btn-primary:hover { background: var(--accent-btn-hover); text-decoration: none; }
-    .btn-secondary {
-      height: 42px;
-      padding: 0 16px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 14px 34px var(--accent-glow); }
+    .btn-glass {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 20px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); backdrop-filter: blur(16px); color: var(--text);
+      font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer;
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
     }
-    .btn-secondary:hover { border-color: var(--border-strong); background: var(--surface-alt); text-decoration: none; }
+    .btn-glass:hover { transform: translateY(-2px); background: var(--surface-hover); border-color: var(--border-strong); }
 
-    .hero-portrait-wrap {
-      justify-self: end;
-      width: 100%;
-      max-width: 300px;
+    .hero-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(130px, 1fr)); gap: 12px;
+      width: 100%; max-width: 800px; padding: 16px 20px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(18px);
     }
-    .hero-portrait {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: var(--r-lg);
-      border: 1px solid var(--border);
-    }
-    .hero-portrait-cap {
-      margin-top: 10px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .strip-stat { text-align: center; }
+    .strip-val { font-size: 23px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
+    .strip-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Key Numbers Ledger (replaces cliché stat cards) */
-    .ledger-band {
-      padding: 36px 0;
-      border-bottom: 1px solid var(--border);
+    /* Sections */
+    .section { max-width: 1120px; margin: 0 auto; padding: 92px 24px; }
+    .section-eyebrow {
+      font-size: 13px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px;
     }
-    .ledger {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
+    .section-title {
+      font-size: clamp(32px, 4.5vw, 50px); font-weight: 700;
+      letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 14px;
     }
-    .ledger-item {
-      padding-left: 16px;
-      border-left: 2px solid var(--border);
-    }
-    .ledger-val {
-      font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .ledger-lbl {
-      margin-top: 4px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
+    .section-desc { max-width: 680px; font-size: 17.5px; line-height: 1.5; color: var(--text-secondary); margin-bottom: 40px; }
 
-    /* Section Rhythm */
-    .section {
-      padding: 76px 0;
-      border-bottom: 1px solid var(--border);
+    /* Bento Grid */
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .bento-card {
+      position: relative; border-radius: var(--radius); background: var(--surface);
+      border: 1px solid var(--border); padding: 28px; overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
     }
-    .section.compact { padding: 60px 0; }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
+    .bento-card::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(41, 151, 255, 0.12), transparent 60%);
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
     }
-    .section h2 {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 3.2vw, 34px);
-      font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-      color: var(--text);
-    }
-    .section-intro {
-      max-width: 520px;
-      font-size: 16px;
-      color: var(--text-secondary);
-      margin-top: 8px;
-    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--surface-hover); }
 
-    /* Now + Interactive Terminal */
-    .now-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: 32px;
-      align-items: start;
-    }
-    .now-about {
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-    }
-    .casual-photo {
-      width: 112px;
-      height: 112px;
-      flex-shrink: 0;
-      border-radius: var(--r-md);
-      object-fit: cover;
-      border: 1px solid var(--border);
-    }
-    .now-copy p {
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-      max-width: 54ch;
-    }
-    .now-copy p:last-child { margin-bottom: 0; }
-    .now-copy strong { color: var(--text); font-weight: 600; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
 
-    .terminal {
-      border-radius: var(--r-lg);
-      border: 1px solid var(--border);
-      background: #0a0b0e;
-      overflow: hidden;
+    .bento-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 14px;
     }
-    .term-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-bottom: 1px solid #222630;
-      background: #111319;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: #9aa3b2;
+    .bento-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .bento-tag .dot.green { background: var(--teal); }
+    .bento-tag .dot.purple { background: var(--purple); }
+    .bento-tag .dot.amber { background: var(--amber); }
+
+    .bento-num { font-size: clamp(36px, 4.4vw, 54px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 10px; }
+    .bento-num.blue { background: linear-gradient(135deg, #60a5fa, #2997ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bento-num.green { background: linear-gradient(135deg, #4ade80, #30d158); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bento-num.purple { background: linear-gradient(135deg, #c084fc, #2997ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bento-num.amber { background: linear-gradient(135deg, #fbbf24, #fb923c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .bento-title { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .bento-copy { font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+    .bento-copy strong { color: var(--text); font-weight: 600; }
+
+    /* Now / About Card with real portrait */
+    .now-grid { display: grid; grid-template-columns: 168px 1fr; gap: 24px; align-items: center; }
+    .portrait-frame {
+      width: 168px; height: 168px; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border-strong); flex-shrink: 0;
     }
-    .term-body {
-      padding: 16px;
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: #e4e8f0;
-      min-height: 148px;
-      white-space: pre-wrap;
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+    /* Interactive Terminal Card */
+    .terminal-card {
+      padding: 0; background: #0c0d10; border: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-direction: column;
     }
-    .term-prompt { color: #34c77b; font-weight: 600; }
-    .term-cmd { color: #79b0ff; }
+    [data-theme="light"] .terminal-card { background: #14161c; color: #f5f5f7; }
     .term-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px 14px;
-      border-top: 1px solid #222630;
-      background: #101218;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
     }
-    .term-btn {
-      padding: 5px 11px;
-      border-radius: var(--r-sm);
-      border: 1px solid #2c313d;
-      background: #181b22;
-      color: #c5ccd8;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    .term-dots { display: flex; gap: 7px; }
+    .term-dots span { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .term-dots span:nth-child(1) { background: #ff5f56; }
+    .term-dots span:nth-child(2) { background: #ffbd2e; }
+    .term-dots span:nth-child(3) { background: #27c93f; }
+    .term-title { font-family: var(--font-mono); font-size: 11.5px; color: #8e8e93; }
+    .term-body {
+      padding: 16px 18px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6;
+      color: #e5e7eb; min-height: 158px; white-space: pre-wrap;
     }
-    .term-btn:hover, .term-btn.active {
-      border-color: #4f8ff7;
-      background: rgba(79, 143, 247, 0.18);
-      color: #ffffff;
+    .term-prompt { color: #30d158; font-weight: 600; }
+    .term-cmd { color: #60a5fa; }
+    .term-actions {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.07);
     }
+    .term-chip {
+      padding: 5px 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+      color: #d1d5db; font-family: var(--font-mono); font-size: 11.5px;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .term-chip:hover, .term-chip.active { background: rgba(41, 151, 255, 0.22); border-color: #2997ff; color: #fff; }
 
-    /* Editorial Photo Diptych (captions BELOW images so images are never buried under text) */
-    .photo-diptych {
-      display: grid;
-      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
+    /* Ring Gauge & Coverage Bars */
+    .ring-row { display: flex; align-items: center; gap: 22px; }
+    .ring-wrap { position: relative; width: 106px; height: 106px; flex-shrink: 0; }
+    .ring-svg { width: 106px; height: 106px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--border); stroke-width: 9; }
+    .ring-fg {
+      fill: none; stroke: url(#ringGrad); stroke-width: 9; stroke-linecap: round;
+      stroke-dasharray: 283; stroke-dashoffset: 283;
+      transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .photo-figure {
-      margin: 0;
-    }
-    .photo-frame {
-      overflow: hidden;
-      border-radius: var(--r-lg);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      cursor: zoom-in;
-      aspect-ratio: 3 / 2;
-    }
-    .photo-frame.portrait-slot {
-      aspect-ratio: 4 / 5;
-    }
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-    .photo-frame.portrait-slot img { object-position: center 20%; }
-    .photo-frame:hover img { transform: scale(1.025); }
-    .photo-meta {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .photo-title {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .photo-note {
-      margin-top: 4px;
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      max-width: 56ch;
-    }
-    .zoom-link {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--accent);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
-    }
-    .zoom-link:hover { text-decoration: underline; }
+    .ring-center { position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
+    .coverage-bars { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+    .bar-lbl { width: 64px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 11.5px; }
+    .bar-track { flex: 1; height: 10px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-fill.muted { background: #64748b; }
+    .bar-fill.green { background: linear-gradient(90deg, #2997ff, #30d158); }
+    .bar-val { width: 46px; text-align: right; font-weight: 600; font-family: var(--font-mono); font-size: 12px; }
 
-    /* Upstream Open Source Table/List */
-    .pr-list {
-      border-top: 1px solid var(--border);
+    /* Open Source PR Cards */
+    .oss-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .oss-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      padding: 22px 24px; border-radius: 22px; background: var(--surface);
+      border: 1px solid var(--border); text-decoration: none; color: inherit;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
-    .pr-row {
-      display: grid;
-      grid-template-columns: 230px minmax(0, 1fr) 96px;
-      gap: 20px;
-      align-items: baseline;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
-      color: inherit;
-      text-decoration: none;
-      transition: background 0.15s ease;
+    .oss-card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--surface-hover); }
+    .oss-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .oss-repo { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    .pr-badge {
+      padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono);
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
     }
-    .pr-row:hover { text-decoration: none; }
-    .pr-row:hover .pr-title { color: var(--accent); }
-    .pr-repo {
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    .pr-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-      transition: color 0.15s ease;
-    }
-    .pr-desc {
-      font-size: 15px;
-      color: var(--text-secondary);
-      max-width: 540px;
-    }
-    .pr-status {
-      justify-self: end;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: var(--r-sm);
-      text-transform: uppercase;
-    }
-    .pr-status.merged { background: var(--accent-soft); color: var(--accent); }
-    .pr-status.open { background: var(--ok-soft); color: var(--ok); }
+    .pr-badge.merged { background: rgba(191, 90, 242, 0.18); color: #d896ff; border: 1px solid rgba(191, 90, 242, 0.4); }
+    [data-theme="light"] .pr-badge.merged { color: #7e22ce; }
+    .pr-badge.open { background: rgba(48, 209, 88, 0.16); color: var(--teal); border: 1px solid rgba(48, 209, 88, 0.35); }
+    .pr-badge.research { background: rgba(41, 151, 255, 0.16); color: var(--accent); border: 1px solid rgba(41, 151, 255, 0.35); }
+    .oss-title { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--text); }
+    .oss-desc { font-size: 13.5px; line-height: 1.5; color: var(--text-secondary); }
+    .oss-foot { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; }
 
-    /* Interactive Systems Deep Dive */
-    .tab-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+    /* Interactive Systems Showcase */
+    .tabs-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 24px;
     }
     .tab-btn {
-      padding: 8px 15px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-family: var(--font-body);
-      font-size: 14.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      padding: 9px 18px; border-radius: 999px; border: none; background: transparent;
+      color: var(--text-secondary); font-family: var(--font-sans); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; transition: background 0.22s ease, color 0.22s ease;
     }
-    .tab-btn:hover { border-color: var(--border-strong); color: var(--text); }
-    .tab-btn.active {
-      background: var(--accent-btn);
-      border-color: var(--accent-btn);
-      color: #ffffff;
-      font-weight: 600;
-    }
+    .tab-btn.active { background: var(--text); color: var(--bg); font-weight: 600; }
+    .tab-btn:not(.active):hover { color: var(--text); }
 
-    .system-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 32px;
-      padding: 28px;
-      border-radius: var(--r-lg);
-      border: 1px solid var(--border);
-      background: var(--surface);
+    .showcase-stage {
+      border-radius: 30px; background: var(--surface); border: 1px solid var(--border);
+      padding: 36px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px;
+      align-items: center; box-shadow: var(--shadow);
     }
-    .system-panel h3 {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin-bottom: 10px;
-      color: var(--text);
+    .stage-badge {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(41, 151, 255, 0.14); color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 14px;
     }
-    .system-desc {
-      font-size: 15.5px;
-      color: var(--text-secondary);
-      max-width: 56ch;
-      margin-bottom: 20px;
-    }
-    .sys-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .sys-m-val {
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .sys-m-lbl {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tag {
-      padding: 3px 10px;
-      border-radius: var(--r-sm);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
+    .stage-title { font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 14px; }
+    .stage-desc { font-size: 15.5px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 20px; }
+    .stage-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .stage-metric { padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
+    [data-theme="light"] .stage-metric { background: rgba(15, 23, 42, 0.03); }
+    .stage-metric-val { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .stage-metric-lbl { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .stage-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 5px 11px; border-radius: 999px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); }
 
-    .step-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .diagram-panel {
+      border-radius: 22px; background: var(--bg-elevated); border: 1px solid var(--border);
+      padding: 24px; min-height: 310px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
     }
-    .step-item {
-      padding: 14px 16px;
-      border-radius: var(--r-md);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+    .flow-step { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+    .flow-icon {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      font-family: var(--font-mono); font-weight: 700; font-size: 13px;
+      background: rgba(41, 151, 255, 0.16); color: var(--accent); flex-shrink: 0;
     }
-    .step-title {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-    .step-sub {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
+    .flow-icon.green { background: rgba(48, 209, 88, 0.16); color: var(--teal); }
+    .flow-icon.purple { background: rgba(191, 90, 242, 0.16); color: var(--purple); }
+    .flow-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .flow-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
-    /* Interactive Policy Simulator */
-    .sim-panel {
-      padding: 18px;
-      border-radius: var(--r-md);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-    .sim-heading {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-    .sim-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .sim-box { display: flex; flex-direction: column; gap: 12px; }
+    .sim-controls { display: flex; gap: 8px; flex-wrap: wrap; }
     .sim-toggle {
-      padding: 10px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      text-align: left;
-      cursor: pointer;
+      flex: 1; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
     }
-    .sim-toggle:hover { border-color: var(--accent); }
-    .sim-output {
-      padding: 14px;
-      border-radius: var(--r-sm);
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
-    .sim-output.blocked { background: var(--warn-soft); border: 1px solid var(--warn); color: var(--text); }
-    .sim-output.allowed { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--text); }
+    .sim-toggle.on { border-color: var(--accent); background: rgba(41, 151, 255, 0.16); color: var(--accent); }
+    .sim-result { padding: 16px; border-radius: 14px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; border: 1px solid var(--border); }
+    .sim-result.blocked { background: rgba(255, 69, 58, 0.10); border-color: rgba(255, 69, 58, 0.35); color: #ff6961; }
+    .sim-result.allowed { background: rgba(48, 209, 88, 0.10); border-color: rgba(48, 209, 88, 0.35); color: var(--teal); }
 
-    /* Experience Editorial Rows (no repetitive card boxes, no bold-first bullets) */
-    .exp-list-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 36px;
+    /* Experience Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 16px; }
+    .exp-card {
+      border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
+      padding: 28px 30px; transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .exp-entry {
-      display: grid;
-      grid-template-columns: 230px minmax(0, 1fr);
-      gap: 28px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-    .exp-entry:first-child { padding-top: 0; border-top: none; }
-    .exp-org {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .exp-where {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-    .exp-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-    .exp-bullets {
-      list-style: disc;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      color: var(--text-secondary);
-      font-size: 15.5px;
-      max-width: 540px;
-    }
-    .exp-bullets li::marker { color: var(--text-muted); }
+    .exp-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .exp-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .exp-company { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+    .exp-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
+    .exp-role { font-size: 15px; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
+    .exp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .exp-list li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+    .exp-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .exp-list li strong { color: var(--text); font-weight: 600; }
 
-    /* Graduate AI & Selected Projects (visual showcase + clean list) */
-    .visual-projects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-bottom: 36px;
+    /* Skill Matrix */
+    .skill-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-pill {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-secondary); font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s ease;
     }
-    .proj-card {
-      border-radius: var(--r-lg);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+    .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .skill-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-badge {
+      padding: 10px 16px; border-radius: 14px; background: var(--surface);
+      border: 1px solid var(--border); font-size: 13.5px; font-weight: 500; color: var(--text);
+      transition: all 0.25s ease;
     }
-    .proj-thumb {
-      aspect-ratio: 16 / 9;
-      background: #0a0b0e;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      cursor: zoom-in;
-    }
-    .proj-thumb.light-canvas {
-      background: #ffffff;
-      padding: 12px 16px;
-    }
-    .proj-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-    .proj-thumb.light-canvas img { object-fit: contain; }
-    .proj-thumb:hover img { transform: scale(1.025); }
-    .proj-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
-    .proj-course {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .proj-body h3 {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .proj-body p {
-      font-size: 15px;
-      color: var(--text-secondary);
-      flex: 1;
-    }
-    .proj-foot {
-      margin-top: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .skill-badge.dim { opacity: 0.22; transform: scale(0.96); }
+    .skill-badge.hi { border-color: var(--accent); background: rgba(41, 151, 255, 0.12); }
 
-    .more-projects {
-      border-top: 1px solid var(--border);
-    }
-    .mini-proj {
-      display: grid;
-      grid-template-columns: 230px minmax(0, 1fr) 120px;
-      gap: 20px;
-      align-items: baseline;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .mini-proj-name {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .mini-proj-desc {
-      font-size: 15px;
-      color: var(--text-secondary);
-      max-width: 520px;
-    }
-    .mini-proj-link {
-      justify-self: end;
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-
-    /* Skills & Education */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 36px;
-    }
-    .skill-group { margin-bottom: 18px; }
-    .skill-group h3 {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .edu-item {
-      padding-bottom: 18px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .edu-item h3 {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .edu-sub {
-      font-size: 15px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-    .edu-date {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    /* Footer */
-    .footer {
-      padding: 64px 0 56px;
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-    .footer h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    .footer p {
-      color: var(--text-secondary);
-      max-width: 52ch;
-    }
-    .footer-copy {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Command Palette (Cmd+K) */
+    /* Spotlight Command Palette (⌘K) */
     .cmd-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 900;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 14vh;
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      display: none; align-items: flex-start; justify-content: center;
+      padding: 14vh 20px 20px;
     }
     .cmd-backdrop.open { display: flex; }
     .cmd-modal {
-      width: min(540px, 92vw);
-      border-radius: var(--r-lg);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      overflow: hidden;
+      width: 100%; max-width: 560px; border-radius: 20px;
+      background: var(--surface-strong); border: 1px solid var(--border-strong);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65); overflow: hidden;
     }
-    .cmd-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+    .cmd-input-wrap {
+      display: flex; align-items: center; gap: 10px;
+      padding: 15px 18px; border-bottom: 1px solid var(--border);
     }
     .cmd-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 15.5px;
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text); font-family: var(--font-sans); font-size: 15.5px;
     }
-    .cmd-list { max-height: 320px; overflow-y: auto; padding: 6px; }
+    .cmd-kbd {
+      font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+      padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border);
+    }
+    .cmd-list { max-height: 330px; overflow-y: auto; padding: 8px; }
     .cmd-item {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--r-sm);
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 14.5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      text-align: left;
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 12px; border: none; background: transparent;
+      color: var(--text); font-family: var(--font-sans); font-size: 14px; text-align: left;
+      cursor: pointer; transition: background 0.15s ease;
     }
-    .cmd-item:hover, .cmd-item.selected { background: var(--accent-soft); }
-    .cmd-sub { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
+    .cmd-item:hover, .cmd-item.selected { background: rgba(41, 151, 255, 0.18); }
+    .cmd-item-sub { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
 
-    /* Lightbox */
-    .lightbox-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(8, 9, 12, 0.90);
-      backdrop-filter: blur(12px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .lightbox-backdrop.open { display: flex; }
-    .lightbox-box {
-      max-width: 1040px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-    .lightbox-img {
-      max-width: 100%;
-      max-height: 76vh;
-      border-radius: var(--r-md);
-      border: 1px solid #2e3440;
-      background: #0b0c10;
-      object-fit: contain;
-    }
-    .lightbox-bar {
-      width: 100%;
-      max-width: 900px;
-      padding: 12px 16px;
-      border-radius: var(--r-md);
-      background: #14161b;
-      border: 1px solid #2c313d;
-      color: #f2f4f8;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      font-size: 14.5px;
-    }
-    .lightbox-btns { display: flex; gap: 8px; flex-shrink: 0; }
-    .lb-btn {
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid #3a404e;
-      background: #1e222b;
-      color: #f2f4f8;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .lb-btn:hover { border-color: #4f8ff7; }
-
-    /* Toast */
+    /* Floating Toast */
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      padding: 10px 16px;
-      border-radius: var(--r-sm);
-      background: var(--text);
-      color: var(--bg);
-      font-size: 14px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 1100;
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--text); color: var(--bg);
+      font-size: 13.5px; font-weight: 600; z-index: 2500;
+      opacity: 0; pointer-events: none; transition: all 0.28s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 860px) {
-      .nav-links, #cmdOpenBtn { display: none; }
-      .hero-grid, .now-layout, .photo-diptych, .system-panel, .exp-entry, .visual-projects, .two-col {
-        grid-template-columns: 1fr;
-      }
-      .hero-portrait-wrap { justify-self: start; max-width: 220px; }
-      .ledger { grid-template-columns: repeat(2, 1fr); }
-      .pr-row, .mini-proj { grid-template-columns: 1fr; gap: 6px; }
-      .pr-status, .mini-proj-link { justify-self: start; }
-      .now-about { flex-direction: column; }
+    /* Photo Gallery & Project Visuals */
+    .moments-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+    }
+    .photo-card {
+      position: relative; overflow: hidden; border-radius: 26px;
+      border: 1px solid var(--border); background: var(--surface);
+      cursor: zoom-in; display: flex; flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .photo-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .photo-card.span-8 { grid-column: span 8; min-height: 440px; }
+    .photo-card.span-4 { grid-column: span 4; min-height: 440px; }
+    .photo-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photo-card.booth-card img { object-position: center 22%; }
+    .photo-card:hover img { transform: scale(1.035); }
+    .photo-overlay {
+      position: absolute; inset: auto 0 0 0; padding: 22px 24px 20px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.88) 100%);
+      color: #f5f5f7; display: flex; flex-direction: column; gap: 4px;
+    }
+    .photo-kicker {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em; color: #7dd3fc;
+    }
+    .photo-caption { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+    .photo-sub { font-size: 13px; color: rgba(245,245,247,0.78); line-height: 1.4; }
+    .photo-zoom-pill {
+      position: absolute; top: 14px; right: 14px;
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(12, 12, 16, 0.62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18); color: #f5f5f7;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      opacity: 0.85; transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .photo-card:hover .photo-zoom-pill { opacity: 1; transform: scale(1.04); }
+
+    /* Visual headers inside flagship project cards */
+    .proj-media {
+      position: relative; margin: -22px -24px 16px; overflow: hidden;
+      aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border);
+      background: #0c0d12; cursor: zoom-in;
+    }
+    .proj-media.light-pad { background: #ffffff; padding: 10px 14px; }
+    .proj-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .proj-media.light-pad img { object-fit: contain; }
+    .proj-media:hover img { transform: scale(1.035); }
+    .proj-media-hint {
+      position: absolute; bottom: 10px; right: 10px;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(10, 10, 14, 0.72); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+    }
+    .oss-card { overflow: hidden; }
+    .oss-card.wide-span { grid-column: 1 / -1; }
+
+    /* Apple Frosted Lightbox Modal */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 2600;
+      background: rgba(0, 0, 0, 0.84); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      display: none; align-items: center; justify-content: center; padding: 28px;
+    }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-frame {
+      position: relative; max-width: 1080px; width: 100%;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .lightbox-img {
+      max-width: 100%; max-height: 76vh; border-radius: 20px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255,255,255,0.14); object-fit: contain; background: #0a0a0e;
+    }
+    .lightbox-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      width: 100%; max-width: 900px; padding: 12px 18px; border-radius: 16px;
+      background: rgba(24, 24, 30, 0.88); border: 1px solid rgba(255,255,255,0.14); color: #f5f5f7;
+    }
+    .lightbox-cap { font-size: 14px; line-height: 1.4; color: #f5f5f7; }
+    .lightbox-controls { display: flex; gap: 8px; flex-shrink: 0; }
+    .lb-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08); color: #fff; font-family: var(--font-mono);
+      font-size: 12px; cursor: pointer; transition: background 0.18s ease;
+    }
+    .lb-btn:hover { background: rgba(41, 151, 255, 0.35); border-color: #2997ff; }
+
+    /* Footer */
+    .footer-card { max-width: 1120px; margin: 0 auto 64px; padding: 0 24px; }
+    .cta-panel {
+      border-radius: 32px; padding: 56px 36px; text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(41, 151, 255, 0.22), transparent 65%), var(--surface);
+      border: 1px solid var(--border);
+    }
+    .cta-panel h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -0.035em; margin-bottom: 12px; }
+    .cta-panel p { max-width: 560px; margin: 0 auto 28px; font-size: 16.5px; color: var(--text-secondary); line-height: 1.5; }
+    .footer-meta { margin-top: 26px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
+
+    @media (max-width: 900px) {
+      .nav-links, .cmd-btn { display: none; }
+      .span-4, .span-5, .span-6, .span-7, .span-8, .photo-card.span-8, .photo-card.span-4 { grid-column: span 12; }
+      .photo-card.span-8, .photo-card.span-4 { min-height: 320px; }
+      .showcase-stage, .oss-grid, .now-grid { grid-template-columns: 1fr; }
+      .portrait-frame { width: 120px; height: 120px; }
+      .hero-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="#top" class="brand">Gi Suen</a>
-      <nav class="nav-links" aria-label="Primary">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Gi Suen</span>
+      </a>
+      <nav class="nav-links">
         <a href="#now">Now</a>
-        <a href="#moments">KubeCon</a>
+        <a href="#moments">Moments</a>
+        <a href="#impact">Impact</a>
         <a href="#opensource">Open Source</a>
         <a href="#systems">Systems</a>
         <a href="#experience">Experience</a>
@@ -1026,517 +612,623 @@
         <a href="#education">Education</a>
       </nav>
       <div class="nav-actions">
-        <button class="btn-ghost" id="cmdOpenBtn" type="button" aria-label="Open quick jump menu">Cmd+K</button>
-        <button class="btn-ghost" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Light</button>
-        <a class="nav-cta" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">Resume</a>
+        <button class="cmd-btn" id="cmdOpenBtn" aria-label="Open command palette">⌘K</button>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">☀️</button>
+        <a class="pill-cta" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="top">
-      <div class="container">
-        <div class="hero-grid">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <canvas id="cluster-canvas"></canvas>
+    <div class="hero-aurora"></div>
+    <div class="hero-content">
+      <div class="avatar-ring gs-hero">
+        <img src="images/profile.jpg" alt="Gi Suen studio portrait" />
+      </div>
+      <div class="eyebrow-pill gs-hero">
+        <strong>Microsoft · Azure Kubernetes Service</strong> &nbsp;|&nbsp; Upstream Kubernetes &amp; containerd &nbsp;|&nbsp; Georgia Tech MSCS (AI)
+      </div>
+      <h1 class="gs-hero">
+        Gi Suen.<br />
+        <span class="hero-gradient-word">Kubernetes &amp; cloud systems.</span>
+      </h1>
+      <p class="hero-sub gs-hero">
+        Software Engineer on Microsoft Azure Kubernetes Service. I build cluster disaster recovery, node-lifecycle safeguards, and upstream container live migration across 100,000+ clusters and 54+ regions.
+      </p>
+      <div class="hero-cta-row gs-hero">
+        <a class="btn-primary" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">
+          Download Resume
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+        <a class="btn-glass" href="#opensource">Upstream PRs</a>
+        <button class="btn-glass" id="copyEmailHero">Copy Email</button>
+        <a class="btn-glass" href="https://github.com/GiMoney" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn-glass" href="https://www.linkedin.com/in/GiSuen" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <div class="hero-strip gs-hero">
+        <div class="strip-stat">
+          <div class="strip-val"><span class="counter" data-target="100000" data-suffix="+">100,000+</span></div>
+          <div class="strip-lbl">AKS Clusters Automated</div>
+        </div>
+        <div class="strip-stat">
+          <div class="strip-val"><span class="counter" data-target="54" data-suffix="+">54+</span></div>
+          <div class="strip-lbl">Global Azure Regions</div>
+        </div>
+        <div class="strip-stat">
+          <div class="strip-val">5 Upstream</div>
+          <div class="strip-lbl">K8s · containerd · Azure CLI PRs</div>
+        </div>
+        <div class="strip-stat">
+          <div class="strip-val">3.8 GPA</div>
+          <div class="strip-lbl">Georgia Tech CS · MSCS AI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOW / ABOUT + INTERACTIVE TERMINAL -->
+  <section class="section" id="now" style="padding-top: 40px;">
+    <div class="section-eyebrow gs-reveal">Now &amp; developer profile</div>
+    <h2 class="section-title gs-reveal">What I'm building right now.</h2>
+
+    <div class="bento-grid">
+      <div class="bento-card span-7 gs-card">
+        <div class="now-grid">
+          <div class="portrait-frame">
+            <img src="images/portrait-casual.jpg" alt="Gi Suen portrait" />
+          </div>
           <div>
-            <div class="hero-meta">Microsoft Azure Kubernetes Service &middot; Atlanta, GA &middot; Georgia Tech MSCS (AI)</div>
-            <h1>Gi Suen.<br />Kubernetes control planes and cloud infrastructure.</h1>
-            <p class="hero-lead">
-              I am a Software Engineer at Microsoft working on Azure Kubernetes Service. My work focuses on cluster disaster recovery, node-lifecycle safeguards, CI quality gates, and upstream container live migration across 100,000+ clusters in 54+ regions.
+            <div class="bento-tag"><span class="dot green"></span>Atlanta, GA · Active Focus</div>
+            <div class="bento-title">Control planes, containerd &amp; AI infra</div>
+            <p class="bento-copy" style="margin-bottom: 10px;">
+              At <strong>Microsoft (AKS)</strong>, I build Kubernetes cluster disaster recovery, node-lifecycle safeguards, and automated CI quality gates that protect hundreds of thousands of production clusters.
             </p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
-              <a class="btn-secondary" href="#opensource">Upstream PRs</a>
-              <button class="btn-secondary" id="copyEmailHero" type="button">Copy Email</button>
-              <a class="btn-secondary" href="https://github.com/GiMoney" target="_blank" rel="noopener">GitHub</a>
-              <a class="btn-secondary" href="https://www.linkedin.com/in/GiSuen" target="_blank" rel="noopener">LinkedIn</a>
-            </div>
-          </div>
-
-          <div class="hero-portrait-wrap">
-            <img class="hero-portrait" src="images/profile.jpg" alt="Gi Suen studio portrait" />
-            <div class="hero-portrait-cap">Software Engineer, Microsoft AKS</div>
+            <p class="bento-copy">
+              In open source, I contribute to <strong>Kubernetes (KEP-5823)</strong> and <strong>containerd</strong> on CRIU checkpoint/restore and pod live migration. Outside work, I am pursuing an <strong>M.S. in Computer Science (AI)</strong> at Georgia Tech.
+            </p>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="ledger-band" aria-label="Key numbers">
-      <div class="container">
-        <div class="ledger">
-          <div class="ledger-item">
-            <div class="ledger-val">100,000+</div>
-            <div class="ledger-lbl">AKS clusters covered across 54+ regions</div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-val">98.2%</div>
-            <div class="ledger-lbl">Cluster restore CI pass rate (108/110 builds)</div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-val">177 SPs</div>
-            <div class="ledger-lbl">SQL stored procedures guarded in CI</div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-val">~7 sec</div>
-            <div class="ledger-lbl">Live pod migration prototype (127.5 MiB RAM)</div>
-          </div>
+      <div class="bento-card terminal-card span-5 gs-card">
+        <div class="term-bar">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <div class="term-title">gi@aks-control-plane ~ %</div>
+        </div>
+        <div class="term-body" id="termBody"></div>
+        <div class="term-actions">
+          <button class="term-chip active" data-cmd="whoami">whoami</button>
+          <button class="term-chip" data-cmd="oss">gh prs</button>
+          <button class="term-chip" data-cmd="scale">kubectl stats</button>
+          <button class="term-chip" data-cmd="contact">contact</button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section compact" id="now">
-      <div class="container">
-        <div class="section-head">
+  <!-- IN THE FIELD / KUBECON & TEAM PHOTOS -->
+  <section class="section" id="moments">
+    <div class="section-eyebrow gs-reveal">In the field</div>
+    <h2 class="section-title gs-reveal">KubeCon North America in Atlanta.</h2>
+    <p class="section-desc gs-reveal">
+      With the Microsoft Azure Kubernetes Service team at KubeCon + CloudNativeCon North America, running live cluster demos at the Azure booth and talking with other Kubernetes engineers.
+    </p>
+
+    <div class="moments-grid">
+      <figure class="photo-card span-8 gs-card" data-lightbox="images/kubecon-team.jpg" data-caption="Microsoft Azure and AKS engineering team at KubeCon + CloudNativeCon North America 2025 (Atlanta, GA).">
+        <img src="images/kubecon-team.jpg" alt="Microsoft Azure and AKS team at KubeCon North America 2025 in Atlanta" loading="lazy" />
+        <span class="photo-zoom-pill">Expand</span>
+        <figcaption class="photo-overlay">
+          <span class="photo-kicker">KubeCon + CloudNativeCon NA · Atlanta</span>
+          <div class="photo-caption">Microsoft Azure &amp; AKS Engineering Team</div>
+          <div class="photo-sub">Group photo with our Azure Kubernetes Service team at the Microsoft booth.</div>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card booth-card span-4 gs-card" data-lightbox="images/kubecon-booth.jpg" data-caption="Presenting AKS Automatic Overview at the Microsoft Build with Azure booth, KubeCon NA 2025.">
+        <img src="images/kubecon-booth.jpg" alt="Gi Suen at the Microsoft Build with Azure KubeCon booth presenting AKS Automatic Overview" loading="lazy" />
+        <span class="photo-zoom-pill">Expand</span>
+        <figcaption class="photo-overlay">
+          <span class="photo-kicker">Build with Azure · Booth Demo</span>
+          <div class="photo-caption">AKS Automatic Overview</div>
+          <div class="photo-sub">Running live AKS control-plane demos on the expo floor.</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- BENTO IMPACT STATS -->
+  <section class="section" id="impact">
+    <div class="section-eyebrow gs-reveal">Impact by the numbers</div>
+    <h2 class="section-title gs-reveal">Production numbers.</h2>
+    <p class="section-desc gs-reveal">
+      Measured results from distributed control planes, CI quality gates, and production launches at Microsoft AKS, Meta, and American Express.
+    </p>
+
+    <div class="bento-grid">
+      <div class="bento-card span-5 gs-card">
+        <div class="bento-tag"><span class="dot"></span>Global Fleet Scale</div>
+        <div class="bento-num blue"><span class="counter" data-target="100000" data-suffix="+">100,000+</span></div>
+        <div class="bento-title">Clusters across 54+ regions</div>
+        <p class="bento-copy">Re-architected multi-region background automation removing redundant operational actions, and built a SQL retention microservice eliminating <strong>250,000+ orphaned records</strong>.</p>
+      </div>
+
+      <div class="bento-card span-7 gs-card">
+        <div class="bento-tag"><span class="dot green"></span>Cluster Disaster Recovery</div>
+        <div class="ring-row">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2997ff"/>
+                  <stop offset="100%" stop-color="#30d158"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="50" cy="50" r="45"/>
+              <circle class="ring-fg" id="ciRing" cx="50" cy="50" r="45" data-pct="98.2"/>
+            </svg>
+            <div class="ring-center">98.2%</div>
+          </div>
           <div>
-            <h2>What I work on</h2>
-            <p class="section-intro">Production control-plane reliability at Microsoft and upstream Kubernetes runtime work.</p>
-          </div>
-        </div>
-
-        <div class="now-layout">
-          <div class="now-about">
-            <img class="casual-photo" src="images/portrait-casual.jpg" alt="Gi Suen outdoor portrait" />
-            <div class="now-copy">
-              <p>
-                At <strong>Microsoft (AKS)</strong>, I build cluster recovery after accidental deletion, APIs that prevent unplanned node reimages outside maintenance windows, and automated CI checks that catch breaking SQL, route, and feature-flag regressions before rollout.
-              </p>
-              <p>
-                In open source, I contribute to <strong>Kubernetes (KEP-5823)</strong> and <strong>containerd</strong> on CRIU checkpoint/restore and stateful pod live migration. Outside work, I am completing my <strong>M.S. in Computer Science (AI)</strong> at Georgia Tech.
-              </p>
-            </div>
-          </div>
-
-          <div class="terminal" aria-label="Interactive developer summary">
-            <div class="term-head">
-              <span>gi@aks-control-plane</span>
-              <span>zsh</span>
-            </div>
-            <div class="term-body" id="termBody"></div>
-            <div class="term-bar">
-              <button class="term-btn active" type="button" data-cmd="whoami">whoami</button>
-              <button class="term-btn" type="button" data-cmd="oss">gh prs</button>
-              <button class="term-btn" type="button" data-cmd="scale">kubectl stats</button>
-              <button class="term-btn" type="button" data-cmd="contact">contact</button>
-            </div>
+            <div class="bento-title">Zero-repair cluster restore (Public Preview)</div>
+            <p class="bento-copy">Built encrypted delete-time cluster state capture and blob-backed reconstruction for <strong>Public Preview</strong>, validated across <strong>54 consecutive CI builds (108/110 E2E passes)</strong>.</p>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="section" id="moments">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>KubeCon North America in Atlanta</h2>
-            <p class="section-intro">Running AKS demos at the Microsoft booth and catching up with other Kubernetes engineers.</p>
-          </div>
-        </div>
-
-        <div class="photo-diptych">
-          <figure class="photo-figure">
-            <div class="photo-frame" data-lightbox="images/kubecon-team.jpg" data-caption="Microsoft Azure and AKS engineering team at KubeCon + CloudNativeCon North America 2025 in Atlanta, GA.">
-              <img src="images/kubecon-team.jpg" alt="Microsoft Azure and AKS engineering team at KubeCon North America 2025 in Atlanta" loading="lazy" />
-            </div>
-            <figcaption>
-              <div class="photo-meta">
-                <div class="photo-title">Microsoft Azure and AKS Team</div>
-                <button class="zoom-link" type="button" data-lightbox-ref="0">View full size</button>
-              </div>
-              <p class="photo-note">Group photo at the Microsoft Azure booth during KubeCon + CloudNativeCon NA 2025 in Atlanta.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-figure">
-            <div class="photo-frame portrait-slot" data-lightbox="images/kubecon-booth.jpg" data-caption="Gi Suen presenting AKS Automatic Overview at the Microsoft Build with Azure booth, KubeCon NA 2025.">
-              <img src="images/kubecon-booth.jpg" alt="Gi Suen at the Microsoft Build with Azure KubeCon booth presenting AKS Automatic Overview" loading="lazy" />
-            </div>
-            <figcaption>
-              <div class="photo-meta">
-                <div class="photo-title">Build with Azure Booth</div>
-                <button class="zoom-link" type="button" data-lightbox-ref="1">View full size</button>
-              </div>
-              <p class="photo-note">Presenting AKS Automatic Overview on the expo floor.</p>
-            </figcaption>
-          </figure>
-        </div>
+      <div class="bento-card span-4 gs-card">
+        <div class="bento-tag"><span class="dot purple"></span>Automated CI Quality Gates</div>
+        <div class="bento-num purple"><span class="counter" data-target="177" data-suffix="">177</span></div>
+        <div class="bento-title">SQL stored procedures guarded</div>
+        <p class="bento-copy">Built <strong>3 automated CI gates</strong> protecting 177 database procedures, <strong>18/18</strong> hardened admin safety routes, and regional flag drift across <strong>21 regions</strong>.</p>
       </div>
-    </section>
 
-    <section class="section" id="opensource">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Upstream open source</h2>
-            <p class="section-intro">Public pull requests in Kubernetes, containerd, and Azure CLI.</p>
-          </div>
-        </div>
-
-        <div class="pr-list">
-          <a class="pr-row" href="https://github.com/Azure/azure-cli-extensions/pull/9960" target="_blank" rel="noopener">
-            <div class="pr-repo">Azure/azure-cli-extensions #9960</div>
-            <div>
-              <div class="pr-title">AKS Node Disruption Policy CLI (ndp create)</div>
-              <div class="pr-desc">Added customer-facing Azure CLI commands to create and manage Kubernetes Node Disruption Policies for Public Preview.</div>
-            </div>
-            <span class="pr-status merged">Merged</span>
-          </a>
-
-          <a class="pr-row" href="https://github.com/kubernetes/enhancements/pull/6541" target="_blank" rel="noopener">
-            <div class="pr-repo">kubernetes/enhancements #6541</div>
-            <div>
-              <div class="pr-title">KEP-5823: CRIU netfilter helpers and bounded restore staging</div>
-              <div class="pr-desc">Documented CRIU network handling and bounded checkpoint restore staging for Kubernetes pod live migration.</div>
-            </div>
-            <span class="pr-status open">Open</span>
-          </a>
-
-          <a class="pr-row" href="https://github.com/containerd/containerd/pull/14690" target="_blank" rel="noopener">
-            <div class="pr-repo">containerd/containerd #14690</div>
-            <div>
-              <div class="pr-title">cri: close CRIU checkpoint files per entry and validate archive paths</div>
-              <div class="pr-desc">Fixed file-descriptor lifetime handling and added archive path validation during containerd CRI checkpoint restore.</div>
-            </div>
-            <span class="pr-status open">Open</span>
-          </a>
-
-          <a class="pr-row" href="https://github.com/containerd/containerd/pull/14689" target="_blank" rel="noopener">
-            <div class="pr-repo">containerd/containerd #14689</div>
-            <div>
-              <div class="pr-title">runc-v2: keep CRIU dump.log in caller-owned work directory</div>
-              <div class="pr-desc">Scoped CRIU diagnostic dump logs in the containerd runc-v2 shim to the caller-owned working directory.</div>
-            </div>
-            <span class="pr-status open">Open</span>
-          </a>
-        </div>
+      <div class="bento-card span-4 gs-card">
+        <div class="bento-tag"><span class="dot amber"></span>Stateful AI Workloads</div>
+        <div class="bento-num amber">~7s</div>
+        <div class="bento-title">Live container migration</div>
+        <p class="bento-copy">Prototyped cross-node pod live migration with upstream Kubernetes (KEP-5823), Kata Containers, and Linux CRIU, preserving <strong>127.5 MiB</strong> of live memory across 5/6 transfers.</p>
       </div>
-    </section>
 
-    <section class="section" id="systems">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Systems architecture</h2>
-            <p class="section-intro">Select a system to inspect the design, failure modes, and interactive Node Restart Policy check.</p>
+      <div class="bento-card span-4 gs-card">
+        <div class="bento-tag"><span class="dot green"></span>Code Reliability</div>
+        <div class="bento-title">Unit Test Coverage Lift</div>
+        <p class="bento-copy">Raised service reliability while building a Go CLI that automated API-server code generation.</p>
+        <div class="coverage-bars">
+          <div class="bar-row">
+            <span class="bar-lbl">Before</span>
+            <div class="bar-track"><div class="bar-fill muted" data-width="48%"></div></div>
+            <span class="bar-val">&lt;50%</span>
           </div>
-        </div>
-
-        <div class="tab-strip" role="tablist">
-          <button class="tab-btn active" type="button" data-tab="recovery" role="tab" aria-selected="true">Cluster Recovery</button>
-          <button class="tab-btn" type="button" data-tab="disruption" role="tab" aria-selected="false">Node Restart Policy</button>
-          <button class="tab-btn" type="button" data-tab="safety" role="tab" aria-selected="false">Safety &amp; CI Gates</button>
-          <button class="tab-btn" type="button" data-tab="migration" role="tab" aria-selected="false">Pod Live Migration</button>
-          <button class="tab-btn" type="button" data-tab="automation" role="tab" aria-selected="false">Multi-Region Automation</button>
-        </div>
-
-        <div class="system-panel" id="showcaseStage"></div>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Work experience</h2>
-            <p class="section-intro">Four years on Azure Kubernetes Service at Microsoft, preceded by internships at Meta, American Express, and 3M.</p>
-          </div>
-        </div>
-
-        <div class="exp-list-wrap">
-          <article class="exp-entry">
-            <div>
-              <div class="exp-org">Microsoft</div>
-              <div class="exp-where">Atlanta, GA<br />Aug 2022 to Present</div>
-            </div>
-            <div>
-              <div class="exp-title">Software Engineer, Azure Kubernetes Service (AKS)</div>
-              <ul class="exp-bullets">
-                <li>Built end-to-end cluster recovery for Public Preview so customers can restore accidentally deleted Kubernetes clusters from encrypted blob snapshots, resolving cross-service managed-identity bugs and reaching a 98.2% E2E pass rate across 54 CI builds.</li>
-                <li>Co-designed and shipped Node Disruption Policy to Public Preview to block operations that trigger unexpected node reimages outside maintenance windows, closing a reconciler bypass, adding 13 regression tests, and guarding 152 risky updates per week in telemetry.</li>
-                <li>Added pre-check, health-check, and rollback safeguards across 100% (18/18) of team-owned admin operations. Built 3 CI gates covering 177 SQL stored procedures, 18 route contracts, and feature-flag drift across 21 regions after auditing a ~5M/hr 404 spike.</li>
-                <li>Shipped backward-compatible ETag optimistic-concurrency APIs and SQL partial-read fixes for rolling upgrades, and migrated OpenTelemetry gRPC tracing across 7 Go modules and Azure Kubernetes Fleet.</li>
-                <li>Prototyped cross-node stateful pod live migration using upstream Kubernetes (KEP-5823, ~7s), Kata Containers, and Linux CRIU, preserving 127.5 MiB of live process memory across 5/6 transfers for AI and long-running workloads.</li>
-                <li>Re-architected background cluster automation spanning 100,000+ clusters in 54+ regions, built a SQL cleanup microservice that removed 250,000+ orphaned records, raised unit test coverage from under 50% to over 95%, and wrote a Go CLI for API-server code generation.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="exp-entry">
-            <div>
-              <div class="exp-org">Meta</div>
-              <div class="exp-where">Palo Alto, CA<br />May 2022 to Aug 2022</div>
-            </div>
-            <div>
-              <div class="exp-title">Software Engineer Intern, Integrity Systems</div>
-              <ul class="exp-bullets">
-                <li>Built Hack and Ent state machines paired with a privacy-policy URL crawler to assess up to 5,000 Facebook apps per day, flagging policy violations and automating warnings, suspensions, and access disablement.</li>
-                <li>Engineered job enqueueing and dispatch pipelines in Presto, SQL, and Hadoop to increase crawler accuracy and enforcement throughput.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="exp-entry">
-            <div>
-              <div class="exp-org">American Express</div>
-              <div class="exp-where">Phoenix, AZ<br />Jun 2021 to Aug 2021</div>
-            </div>
-            <div>
-              <div class="exp-title">Software Engineer Intern, Global Acquisitions</div>
-              <ul class="exp-bullets">
-                <li>Built a machine learning workflow inside the PEGA credit-card acquisition pipeline handling 50,000+ daily applications.</li>
-                <li>Cleansed and ingested 1,000,000+ records to train models predicting Approve, Deny, and Pending outcomes, surfacing compliance blockers early and recommending next-best actions.</li>
-                <li>Won 2nd place in the American Express PI Hackathon for an automated college-card acquisition prototype.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="exp-entry">
-            <div>
-              <div class="exp-org">Distracti.bl</div>
-              <div class="exp-where">Atlanta, GA<br />Aug 2020 to Jul 2021</div>
-            </div>
-            <div>
-              <div class="exp-title">Co-Founder and CTO, Georgia Tech CREATE-X</div>
-              <ul class="exp-bullets">
-                <li>Co-founded an AI focus-management startup and built calendar sync integrations across Google Calendar, Outlook, and iCal.</li>
-                <li>Raised over $15,000 in funding and resources through Georgia Tech's CREATE-X accelerator (<a href="https://2021.previewday.archive.create-x.gatech.edu/" target="_blank" rel="noopener">CREATE-X Preview Day archive</a>) and reached the InVenture Prize semifinals.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="exp-entry">
-            <div>
-              <div class="exp-org">3M</div>
-              <div class="exp-where">Alpharetta, GA<br />May 2020 to Aug 2020</div>
-            </div>
-            <div>
-              <div class="exp-title">Software and Cloud Engineer Intern, 3M Encompass</div>
-              <ul class="exp-bullets">
-                <li>Built a full-stack telemetry service on 3M Encompass to track HIPAA on-premise report usage across 500+ hospitals.</li>
-                <li>Added an Angular telemetry client, extracted and denormalized MySQL data into AWS Aurora via EC2 and ETL Orchestrator, and deployed an OLAP star schema with Liquibase while acting as Scrum Master for a 4-intern team.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="exp-entry">
-            <div>
-              <div class="exp-org">Georgia Tech Labs</div>
-              <div class="exp-where">Atlanta, GA<br />2020</div>
-            </div>
-            <div>
-              <div class="exp-title">Undergraduate Research Assistant</div>
-              <ul class="exp-bullets">
-                <li>Built a Kotlin Android-to-Google Glass Bluetooth alerting app for the <a href="https://cog.gatech.edu/" target="_blank" rel="noopener">Captioning on Glass lab</a>, sending 20 text and image alerts with vibration cues in studies with 16 participants with hearing loss.</li>
-                <li>Wrote Arduino and C demos for Texas Instruments mmWave radar sensors and analyzed signal streams in MATLAB on Ubuntu Linux.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Graduate AI and projects</h2>
-            <p class="section-intro">Georgia Tech M.S. in Computer Science (AI) coursework, open-source builds, and lab research.</p>
-          </div>
-        </div>
-
-        <div class="visual-projects">
-          <article class="proj-card">
-            <div class="proj-thumb" data-lightbox="images/project-arc-agi.png" data-caption="CS 7637 ARC-AGI Symbolic Reasoning Agent: Milestone D puzzles 4b6b68e5 and 2546ccf6 solved by Gi's agent (16/16 Training D, 14/16 hidden Test D, 100/100 Gradescope).">
-              <img src="images/project-arc-agi.png" alt="ARC-AGI symbolic reasoning agent input and solved output grids" loading="lazy" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-course">CS 7637 Knowledge-Based AI &middot; 100/100 Gradescope</div>
-              <h3>ARC-AGI Symbolic Reasoning Agent</h3>
-              <p>Python generate-and-test grid solver handling tiling, divider-grid partitioning, flood-filled frames, and color-key mapping. Solved 16/16 Training D and 14/16 hidden Test D puzzles, running 48 puzzles in 0.25 seconds.</p>
-              <div class="proj-foot">
-                <span>Python, Symbolic AI</span>
-                <button class="zoom-link" type="button" data-lightbox-ref="2">Inspect grids</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-thumb light-canvas" data-lightbox="images/project-guppy.jpg" data-caption="Guppy (CS 6460): five mobile screens co-designed with HORA ATL youth covering Home, Socratic AI Chat, Lesson, Progress, and Mentor views.">
-              <img src="images/project-guppy.jpg" alt="Guppy five mobile screens: Home, Chat, Lesson, Progress, and Mentor" loading="lazy" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-course">CS 6460 Educational Technology &middot; Research Paper</div>
-              <h3>Guppy: Low-Resource AI Learning Companion</h3>
-              <p>Co-designed with HORA ATL youth for low-end Android phones and metered 2G/3G networks. Dependency-free Node.js server with Socratic AI tutoring (Groq/OpenAI plus offline fallback), HttpOnly sessions, and a mentor dashboard.</p>
-              <div class="proj-foot">
-                <span>Node.js, Groq/OpenAI</span>
-                <a href="https://github.com/GiMoney/ETech" target="_blank" rel="noopener">GitHub Repo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-thumb" data-lightbox="images/project-omscsim.jpg" data-caption="OMSC(S-im) (CS 6457 Video Game Design): 3D third-person student simulation balancing GPA, Cash, and Sanity. Gi owned HUD, menus, tutorial, and audio.">
-              <img src="images/project-omscsim.jpg" alt="OMSCSim 3D Unity semester simulation cover slide" loading="lazy" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-course">CS 6457 Video Game Design &middot; Team Coasties</div>
-              <h3>OMSCSim: 3D Semester Simulation Game</h3>
-              <p>Third-person Unity and C# game where players balance GPA, Cash, and Sanity through physical in-world tasks under weekly deadlines. Owned the HUD, menus, tutorial flow, audio, and playtest evaluation.</p>
-              <div class="proj-foot">
-                <span>Unity 3D, C#</span>
-                <button class="zoom-link" type="button" data-lightbox-ref="4">View cover</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-thumb" data-lightbox="images/project-unity3d.jpg" data-caption="CS 6457 Unity 3D Physics Sandbox: rigidbody dynamics, moving obstacles, ramps, boost/jump controls, and real-time HUD built in C#.">
-              <img src="images/project-unity3d.jpg" alt="Unity 3D physics and kinematics sandbox screenshot" loading="lazy" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-course">CS 6457 Video Game Design &middot; Unity Physics</div>
-              <h3>3D Unity Physics Sandbox</h3>
-              <p>Playable 3D Unity environment implementing rigidbody momentum, moving obstacles, ramps, projectile launchers, boost and jump controls, and real-time HUD counters in C#.</p>
-              <div class="proj-foot">
-                <span>Unity 3D, C#, Physics</span>
-                <button class="zoom-link" type="button" data-lightbox-ref="5">Inspect 3D scene</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="more-projects">
-          <div class="mini-proj">
-            <div class="mini-proj-name">Distributed ML Poisoning</div>
-            <div class="mini-proj-desc">Evaluated label-flipping and backdoor attacks plus defenses on MNIST and CIFAR-10 with a React and Plotly visualizer (CS 4675).</div>
-            <a class="mini-proj-link" href="https://github.com/GiMoney/CS4675-DistributedDataPoisoning" target="_blank" rel="noopener">GitHub Repo</a>
-          </div>
-          <div class="mini-proj">
-            <div class="mini-proj-name">Captioning on Glass</div>
-            <div class="mini-proj-desc">Kotlin Android-to-Google Glass Bluetooth app sending 20 text, image, and haptic hazard alerts for Georgia Tech HCI studies.</div>
-            <a class="mini-proj-link" href="https://github.com/GiMoney/CaptioningOnGlass-Notify" target="_blank" rel="noopener">GitHub Repo</a>
-          </div>
-          <div class="mini-proj">
-            <div class="mini-proj-name">Active Recall Study Assistant</div>
-            <div class="mini-proj-desc">CS 6795 Cognitive Science project applying Johnson-Laird mental models and retrieval practice to generate active-recall study prompts.</div>
-            <span class="mini-proj-link" style="color:var(--text-muted);">GT MSCS</span>
-          </div>
-          <div class="mini-proj">
-            <div class="mini-proj-name">Distracti.bl</div>
-            <div class="mini-proj-desc">CREATE-X funded AI focus tool syncing Google Calendar, Outlook, and iCal ($15K+ raised, InVenture Prize semifinalist).</div>
-            <a class="mini-proj-link" href="https://2021.previewday.archive.create-x.gatech.edu/" target="_blank" rel="noopener">Archive</a>
+          <div class="bar-row">
+            <span class="bar-lbl">After</span>
+            <div class="bar-track"><div class="bar-fill green" data-width="95%"></div></div>
+            <span class="bar-val">95%+</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section compact" id="education">
-      <div class="container">
-        <div class="two-col">
-          <div>
-            <h2 style="margin-bottom:24px;">Education and honors</h2>
-            <div class="edu-item">
-              <h3>Georgia Institute of Technology</h3>
-              <div class="edu-sub">M.S. in Computer Science, Artificial Intelligence</div>
-              <div class="edu-date">Expected Spring 2027 &middot; Atlanta, GA</div>
-            </div>
-            <div class="edu-item">
-              <h3>Georgia Institute of Technology</h3>
-              <div class="edu-sub">B.S. in Computer Science (People &amp; Info-Networks) &middot; 3.8 / 4.0 Major GPA &middot; Highest Honors</div>
-              <div class="edu-date">Aug 2019 to May 2022 &middot; Student Government Transfer Representative</div>
-            </div>
-            <div class="edu-item">
-              <h3>Awards</h3>
-              <div class="edu-sub">2nd Place, American Express PI Hackathon &middot; Georgia Tech InVenture Prize Semifinalist &middot; CREATE-X Funded Founder ($15K+)</div>
-            </div>
-          </div>
+  <!-- UPSTREAM OPEN SOURCE & PUBLIC CODE -->
+  <section class="section" id="opensource">
+    <div class="section-eyebrow gs-reveal">Open source &amp; public code</div>
+    <h2 class="section-title gs-reveal">Upstream Kubernetes,<br />containerd &amp; Azure CLI.</h2>
+    <p class="section-desc gs-reveal">
+      Real, public pull requests and research repositories you can inspect directly on GitHub.
+    </p>
 
-          <div>
-            <h2 style="margin-bottom:24px;">Technical stack</h2>
-            <div class="skill-group">
-              <h3>Languages</h3>
-              <div class="tag-row">
-                <span class="tag">Go</span>
-                <span class="tag">Python</span>
-                <span class="tag">Java</span>
-                <span class="tag">Kotlin</span>
-                <span class="tag">C#</span>
-                <span class="tag">SQL</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">Hack</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3>Cloud and containers</h3>
-              <div class="tag-row">
-                <span class="tag">Microsoft Azure</span>
-                <span class="tag">AKS</span>
-                <span class="tag">Kubernetes</span>
-                <span class="tag">containerd / runc</span>
-                <span class="tag">Linux CRIU</span>
-                <span class="tag">Kata Containers</span>
-                <span class="tag">AWS</span>
-                <span class="tag">Docker</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3>Systems and reliability</h3>
-              <div class="tag-row">
-                <span class="tag">gRPC &amp; Protobuf</span>
-                <span class="tag">REST &amp; ETags</span>
-                <span class="tag">OpenTelemetry</span>
-                <span class="tag">Bazel</span>
-                <span class="tag">CI Quality Gates</span>
-                <span class="tag">Kusto (KQL)</span>
-                <span class="tag">Grafana</span>
-                <span class="tag">Presto &amp; Hadoop</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
+    <div class="oss-grid">
+      <a class="oss-card gs-card" href="https://github.com/Azure/azure-cli-extensions/pull/9960" target="_blank" rel="noopener">
         <div>
-          <h2>Get in touch</h2>
-          <p>Happy to talk about distributed systems, Kubernetes control planes, container runtimes, and AI infrastructure.</p>
+          <div class="oss-top">
+            <span class="oss-repo">Azure/azure-cli-extensions #9960</span>
+            <span class="pr-badge merged">Merged</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">AKS Node Disruption Policy CLI (ndp create)</div>
+          <p class="oss-desc" style="margin-top:6px;">Implemented customer-facing Azure CLI support for creating and managing Kubernetes Node Disruption Policies for Public Preview.</p>
         </div>
-        <div class="hero-actions">
-          <button class="btn-primary" id="copyEmailFooter" type="button">gsuen961@gmail.com</button>
-          <a class="btn-secondary" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">Resume PDF</a>
-          <a class="btn-secondary" href="https://www.linkedin.com/in/GiSuen" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn-secondary" href="https://github.com/GiMoney" target="_blank" rel="noopener">GitHub</a>
+        <div class="oss-foot"><span>Python · Azure CLI · AKS</span><span>View PR</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/kubernetes/enhancements/pull/6541" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">kubernetes/enhancements #6541</span>
+            <span class="pr-badge open">Open</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">KEP-5823: CRIU netfilter helpers &amp; bounded restore staging</div>
+          <p class="oss-desc" style="margin-top:6px;">Upstream Kubernetes Enhancement Proposal contribution documenting CRIU network handling and bounded checkpoint restore staging for pod live migration.</p>
         </div>
+        <div class="oss-foot"><span>Kubernetes KEP · CRIU</span><span>View PR</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/containerd/containerd/pull/14690" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">containerd/containerd #14690</span>
+            <span class="pr-badge open">Open</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">cri: close CRIU checkpoint files per entry &amp; validate archive paths</div>
+          <p class="oss-desc" style="margin-top:6px;">Fixed file-descriptor leaks and added archive path validation during containerd CRI checkpoint restore.</p>
+        </div>
+        <div class="oss-foot"><span>Go · containerd · Security</span><span>View PR</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/containerd/containerd/pull/14689" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">containerd/containerd #14689</span>
+            <span class="pr-badge open">Open</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">runc-v2: keep CRIU dump.log in caller-owned work directory</div>
+          <p class="oss-desc" style="margin-top:6px;">Scoped CRIU diagnostic dump logs in the containerd runc-v2 shim to the caller-owned working directory.</p>
+        </div>
+        <div class="oss-foot"><span>Go · runc-v2 · Linux Runtime</span><span>View PR</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SYSTEMS DEEP DIVE -->
+  <section class="section" id="systems">
+    <div class="section-eyebrow gs-reveal">Featured architecture</div>
+    <h2 class="section-title gs-reveal">Interactive systems deep dive.</h2>
+    <p class="section-desc gs-reveal">
+      Select a system below to inspect the architecture, trade-offs, and interactive policy simulation.
+    </p>
+
+    <div class="tabs-bar gs-reveal" role="tablist">
+      <button class="tab-btn active" data-tab="recovery" role="tab" aria-selected="true">Cluster Recovery</button>
+      <button class="tab-btn" data-tab="disruption" role="tab" aria-selected="false">Node Restart Policy</button>
+      <button class="tab-btn" data-tab="safety" role="tab" aria-selected="false">Safety &amp; CI Gates</button>
+      <button class="tab-btn" data-tab="migration" role="tab" aria-selected="false">Pod Live Migration</button>
+      <button class="tab-btn" data-tab="automation" role="tab" aria-selected="false">100K+ Cluster Automation</button>
+    </div>
+
+    <div class="showcase-stage gs-reveal" id="showcaseStage"></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-eyebrow gs-reveal">Career trajectory</div>
+    <h2 class="section-title gs-reveal">Work experience.</h2>
+    <p class="section-desc gs-reveal">
+      Four years building distributed cloud infrastructure at Microsoft, preceded by internships at Meta, American Express, and 3M.
+    </p>
+
+    <div class="timeline">
+      <article class="exp-card gs-card">
+        <div class="exp-top">
+          <div class="exp-company">Microsoft</div>
+          <div class="exp-date">Atlanta, GA · 08/2022 – Present</div>
+        </div>
+        <div class="exp-role">Software Engineer, Azure Kubernetes Service (AKS)</div>
+        <ul class="exp-list">
+          <li>Built end-to-end cluster recovery for <strong>Public Preview</strong> so customers can restore accidentally deleted Kubernetes clusters from encrypted blob snapshots, fixing cross-service managed-identity bugs and reaching a <strong>98.2% E2E pass rate</strong> across 54 CI builds.</li>
+          <li>Co-designed and launched Node Disruption Policy to <strong>Public Preview</strong> to block operations that trigger unexpected node reimages outside maintenance windows, closing a reconciler bypass, adding <strong>13 regression tests</strong>, and blocking <strong>152 risky updates/week</strong> in telemetry.</li>
+          <li>Added pre-check, health-check, and rollback safeguards to <strong>100% (18/18)</strong> of team-owned admin operations. Built <strong>3 CI gates</strong> validating <strong>177 SQL stored procedures</strong>, 18 route contracts, and flag drift across <strong>21 regions</strong> after auditing a ~5M/hr 404 spike.</li>
+          <li>Shipped backward-compatible <strong>ETag optimistic-concurrency APIs</strong> and SQL partial-read fixes for rolling upgrades, and migrated OpenTelemetry gRPC tracing across <strong>7 Go modules</strong> and Azure Kubernetes Fleet.</li>
+          <li>Prototyped live container migration across nodes using upstream Kubernetes (KEP-5823, ~7s), Kata Containers, and Linux CRIU, preserving <strong>127.5 MiB</strong> of live memory across 5/6 transfers for AI workloads.</li>
+          <li>Re-architected background cluster automation spanning <strong>100,000+ clusters in 54+ regions</strong>, built a SQL cleanup microservice removing <strong>250,000+ orphaned records</strong>, raised unit test coverage from &lt;50% to 95%+, and wrote a Go CLI for API-server code generation.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card gs-card">
+        <div class="exp-top">
+          <div class="exp-company">Meta</div>
+          <div class="exp-date">Palo Alto, CA · 05/2022 – 08/2022</div>
+        </div>
+        <div class="exp-role">Software Engineer Intern, Integrity Systems</div>
+        <ul class="exp-list">
+          <li>Built <strong>Hack &amp; Ent state machines</strong> paired with a privacy-policy URL crawler to assess up to <strong>5,000 Facebook apps/day</strong>, detecting regulatory violations and automating warnings, suspensions, and access disablement.</li>
+          <li>Engineered job enqueueing and dispatch pipelines using <strong>Presto, SQL, and Hadoop</strong> to scale crawler accuracy and enforcement throughput.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card gs-card">
+        <div class="exp-top">
+          <div class="exp-company">American Express</div>
+          <div class="exp-date">Phoenix, AZ · 06/2021 – 08/2021</div>
+        </div>
+        <div class="exp-role">Software Engineer Intern, Global Acquisitions &amp; Orchestrations</div>
+        <ul class="exp-list">
+          <li>Built a machine learning workflow inside the <strong>PEGA acquisition pipeline</strong> handling <strong>50,000+ daily credit-card applications</strong>.</li>
+          <li>Cleansed and ingested <strong>1,000,000+ records</strong> and trained models predicting <strong>Approve, Deny, and Pending</strong> outcomes, surfacing compliance blockers early and recommending next-best actions.</li>
+          <li>Won <strong>2nd place</strong> in the <strong>Amex PI Hackathon</strong> with an automated college-card acquisition prototype.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card gs-card">
+        <div class="exp-top">
+          <div class="exp-company">Distracti.bl</div>
+          <div class="exp-date">Atlanta, GA · 08/2020 – 07/2021</div>
+        </div>
+        <div class="exp-role">Co-Founder &amp; CTO, Georgia Tech CREATE-X Startup</div>
+        <ul class="exp-list">
+          <li>Co-founded an AI focus-management startup and built calendar sync integrations for <strong>Google Calendar, Outlook, and iCal</strong>.</li>
+          <li>Raised <strong>$15,000+</strong> in investments and resources through <strong>Georgia Tech's CREATE-X</strong> accelerator (featured at <a href="https://2021.previewday.archive.create-x.gatech.edu/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">CREATE-X Preview Day</a>) and reached the <strong>InVenture Prize semifinals</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card gs-card">
+        <div class="exp-top">
+          <div class="exp-company">3M</div>
+          <div class="exp-date">Alpharetta, GA · 05/2020 – 08/2020</div>
+        </div>
+        <div class="exp-role">Software &amp; Cloud Engineer Intern, 3M Encompass Healthcare</div>
+        <ul class="exp-list">
+          <li>Built a full-stack telemetry service on <strong>3M's Encompass</strong> platform tracking <strong>HIPAA on-premise report usage</strong> across <strong>500+ hospitals</strong>.</li>
+          <li>Added an <strong>Angular</strong> telemetry client, extracted and denormalized <strong>MySQL</strong> data into <strong>AWS Aurora</strong> using <strong>EC2 &amp; ETL Orchestrator</strong>, and deployed an <strong>OLAP star schema</strong> with <strong>Liquibase</strong>.</li>
+          <li>Served as working <strong>Scrum Master</strong> for a 4-intern team, coordinating test cases, debugging, and releases in TFS.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card gs-card">
+        <div class="exp-top">
+          <div class="exp-company">Georgia Institute of Technology</div>
+          <div class="exp-date">Atlanta, GA · 2020</div>
+        </div>
+        <div class="exp-role">Undergraduate Research Assistant, HCI &amp; Embedded Sensor Labs</div>
+        <ul class="exp-list">
+          <li>Built a Kotlin Android-to-Google Glass Bluetooth alerting app for <a href="https://cog.gatech.edu/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">Captioning on Glass</a>, delivering <strong>20 text and image alerts</strong> with vibration cues in studies with <strong>16 participants with hearing loss</strong>.</li>
+          <li>Wrote <strong>Arduino &amp; C</strong> firmware demos for <strong>Texas Instruments mmWave sensors</strong> and analyzed signal streams in <strong>MATLAB</strong> on <strong>Ubuntu Linux</strong>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS & GRADUATE AI WORK -->
+  <section class="section" id="projects">
+    <div class="section-eyebrow gs-reveal">Projects, MSCS AI &amp; live demos</div>
+    <h2 class="section-title gs-reveal">Graduate AI, apps &amp; research.</h2>
+    <p class="section-desc gs-reveal">
+      Georgia Tech M.S. in Computer Science (AI) projects, live ML demos, startup builds, and hardware research.
+    </p>
+
+    <div class="oss-grid">
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="proj-media" data-lightbox="images/project-arc-agi.png" data-caption="CS 7637 ARC-AGI Symbolic Reasoning Agent: Milestone D puzzles 4b6b68e5 and 2546ccf6 solved by Gi's agent (16/16 Training D, 14/16 hidden Test D, 100/100 Gradescope).">
+            <img src="images/project-arc-agi.png" alt="ARC-AGI Symbolic Reasoning Agent input and solved output grids" loading="lazy" />
+            <span class="proj-media-hint">View grids</span>
+          </div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 7637 (KBAI)</span>
+            <span class="pr-badge open">100 / 100 Score</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">ARC-AGI Autonomous Symbolic Reasoning Agent</div>
+          <p class="oss-desc" style="margin-top:6px;">Built a Python generate-and-test visual reasoning agent for ARC-AGI grids (tiling, divider-grid partitioning, flood-filled frames, color-key mapping). Solved <strong>16/16 Training D</strong> and <strong>14/16 hidden Test D</strong> (100/100 Gradescope), completing 48 puzzles in ~0.25s.</p>
+        </div>
+        <div class="oss-foot"><span>Python · Symbolic AI · Computer Vision</span><span>Georgia Tech MSCS</span></div>
       </div>
-      <div class="footer-copy">
-        <span>Gi Suen &middot; Atlanta, GA</span>
-        <span>Press Cmd+K anywhere to jump or copy contact info</span>
+
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="proj-media light-pad" data-lightbox="images/project-guppy.jpg" data-caption="Guppy (CS 6460): five mobile screens co-designed with HORA ATL youth covering Home, Socratic AI Chat, Lesson, Progress, and Mentor Dashboard.">
+            <img src="images/project-guppy.jpg" alt="Guppy mobile-first AI learning companion five screens" loading="lazy" />
+            <span class="proj-media-hint">View 5 screens</span>
+          </div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 6460 (EdTech)</span>
+            <span class="pr-badge research">AI Companion</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Guppy: Low-Resource AI Learning Companion</div>
+          <p class="oss-desc" style="margin-top:6px;">Co-designed with HORA ATL youth for low-end Android phones and metered 2G/3G networks. Dependency-free Node.js app with Socratic AI tutoring (Groq/OpenAI API + offline fallback), mentor dashboard, HttpOnly sessions, and XP/streak tracking.</p>
+        </div>
+        <div class="oss-foot"><span>Node.js · Groq / OpenAI · Research Paper</span><a href="https://github.com/GiMoney/ETech" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">View Repo</a></div>
       </div>
+
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="proj-media" data-lightbox="images/project-omscsim.jpg" data-caption="OMSC(S-im) (CS 6457 Video Game Design): 3D third-person student simulation balancing GPA, Cash, and Sanity (Team Coasties; Gi owned HUD, Menus, Tutorial, Audio, and Polish).">
+            <img src="images/project-omscsim.jpg" alt="OMSCSim 3D Unity semester resource-management game cover" loading="lazy" />
+            <span class="proj-media-hint">View pitch</span>
+          </div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 6457 (Game Design)</span>
+            <span class="pr-badge merged">Unity · C#</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">OMSCSim: 3D Semester Resource-Management Game</div>
+          <p class="oss-desc" style="margin-top:6px;">Co-developed a 3D third-person Unity/C# simulation game (Team COASTIES) balancing GPA, Cash, and Sanity across physical in-world tasks, weekly deadlines, and HUD/menus/tutorial/audio systems with automated playtesting.</p>
+        </div>
+        <div class="oss-foot"><span>C# · Unity 3D · HUD &amp; Systems</span><span>Georgia Tech MSCS</span></div>
+      </div>
+
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="proj-media" data-lightbox="images/project-unity3d.jpg" data-caption="CS 6457 Unity 3D Physics and Kinematics Sandbox: rigidbody dynamics, moving obstacles, boost/jump controls, and real-time HUD built in Unity and C#.">
+            <img src="images/project-unity3d.jpg" alt="Unity 3D physics and kinematics sandbox screenshot" loading="lazy" />
+            <span class="proj-media-hint">View 3D scene</span>
+          </div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 6457 (Unity 3D)</span>
+            <span class="pr-badge merged">Physics · C#</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">3D Unity Physics &amp; Interactive Sandbox</div>
+          <p class="oss-desc" style="margin-top:6px;">Built a playable 3D Unity physics environment with rigidbody momentum, moving obstacles, ramps, projectile launchers, boost/jump controls, and real-time HUD telemetry in C#.</p>
+        </div>
+        <div class="oss-foot"><span>Unity 3D · C# · Rigidbody Physics</span><span>Georgia Tech MSCS</span></div>
+      </div>
+
+      <a class="oss-card gs-card" href="https://github.com/GiMoney/CS4675-DistributedDataPoisoning" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech · CS 4675 (Distributed ML)</span>
+            <span class="pr-badge open">ML Security</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Data Poisoning in Distributed Learning Systems</div>
+          <p class="oss-desc" style="margin-top:6px;">Evaluated label-flipping and backdoor attacks across MNIST &amp; CIFAR-10 distributed learning models, paired with defense algorithms and an interactive React + Plotly accuracy visualizer.</p>
+        </div>
+        <div class="oss-foot"><span>Python · React · Plotly · ML Security</span><span>View Repo</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://2021.previewday.archive.create-x.gatech.edu/" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech CREATE-X · Startup</span>
+            <span class="pr-badge merged">$15K+ Raised</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Distracti.bl: AI Attention Management</div>
+          <p class="oss-desc" style="margin-top:6px;">AI focus tool syncing Google Calendar, Outlook, and iCal to protect deep-work blocks. Backed by Georgia Tech CREATE-X and named an InVenture Prize semifinalist.</p>
+        </div>
+        <div class="oss-foot"><span>Co-Founder &amp; CTO · Calendar APIs · AI</span><span>CREATE-X Archive</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/GiMoney/CaptioningOnGlass-Notify" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">GiMoney/CaptioningOnGlass-Notify</span>
+            <span class="pr-badge research">HCI Research</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Captioning on Glass: Assistive Bluetooth Alerts</div>
+          <p class="oss-desc" style="margin-top:6px;">Kotlin Android-to-Google Glass Bluetooth alerting app sending 20 text/image notifications and haptic cues for Georgia Tech's Captioning on Glass lab (16 participants with hearing loss).</p>
+        </div>
+        <div class="oss-foot"><span>Kotlin · Android · Google Glass · Bluetooth</span><span>View Repo</span></div>
+      </a>
+
+      <div class="oss-card gs-card" style="cursor: default;">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech MSCS · CS 6795 (CogSci)</span>
+            <span class="pr-badge research">Cognitive AI</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Cognitive Science-Informed Active Recall Assistant</div>
+          <p class="oss-desc" style="margin-top:6px;">Designed a computational study assistant applying Johnson-Laird mental models, retrieval practice, and metacognition to generate structured summaries, concept links, and active-recall prompts.</p>
+        </div>
+        <div class="oss-foot"><span>Cognitive Science · Active Recall · NLP</span><span>Georgia Tech MSCS</span></div>
+      </div>
+
+      <div class="oss-card wide-span gs-card" style="cursor: default;">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Georgia Tech · Hardware &amp; Full-Stack</span>
+            <span class="pr-badge research">Embedded &amp; Apps</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">TI mmWave Sensors &amp; Campus Full-Stack Apps</div>
+          <p class="oss-desc" style="margin-top:6px;">Built Arduino/C demos &amp; MATLAB visualizations for Texas Instruments mmWave radar sensors on Ubuntu Linux; shipped a Georgia Tech food-truck tracker (15+ trucks) and led a 4-student parking mobile app.</p>
+        </div>
+        <div class="oss-foot"><span>C · Arduino · MATLAB · SQL</span><span>Georgia Tech CS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS MATRIX -->
+  <section class="section" id="skills">
+    <div class="section-eyebrow gs-reveal">Technical stack</div>
+    <h2 class="section-title gs-reveal">Core tools &amp; technologies.</h2>
+    <p class="section-desc gs-reveal">Filter by domain to highlight my primary production stack.</p>
+
+    <div class="skill-filters gs-reveal">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="lang">Languages</button>
+      <button class="filter-pill" data-filter="cloud">Cloud &amp; Kubernetes</button>
+      <button class="filter-pill" data-filter="systems">Distributed Systems &amp; Reliability</button>
+    </div>
+    <div class="skill-cloud gs-reveal" id="skillCloud">
+      <span class="skill-badge" data-cat="lang">Go (Golang)</span>
+      <span class="skill-badge" data-cat="lang">Python</span>
+      <span class="skill-badge" data-cat="lang">Java</span>
+      <span class="skill-badge" data-cat="lang">Kotlin</span>
+      <span class="skill-badge" data-cat="lang">SQL</span>
+      <span class="skill-badge" data-cat="lang">JavaScript</span>
+      <span class="skill-badge" data-cat="lang">Hack</span>
+      <span class="skill-badge" data-cat="cloud">Microsoft Azure</span>
+      <span class="skill-badge" data-cat="cloud">Azure Kubernetes Service (AKS)</span>
+      <span class="skill-badge" data-cat="cloud">Kubernetes</span>
+      <span class="skill-badge" data-cat="cloud">containerd &amp; runc</span>
+      <span class="skill-badge" data-cat="cloud">Amazon Web Services (AWS)</span>
+      <span class="skill-badge" data-cat="cloud">Docker</span>
+      <span class="skill-badge" data-cat="cloud">Linux / CRIU</span>
+      <span class="skill-badge" data-cat="cloud">Kata Containers</span>
+      <span class="skill-badge" data-cat="systems">Distributed Systems</span>
+      <span class="skill-badge" data-cat="systems">gRPC &amp; Protobuf</span>
+      <span class="skill-badge" data-cat="systems">REST APIs &amp; ETags</span>
+      <span class="skill-badge" data-cat="systems">OpenTelemetry</span>
+      <span class="skill-badge" data-cat="systems">Bazel</span>
+      <span class="skill-badge" data-cat="systems">CI/CD Quality Gates</span>
+      <span class="skill-badge" data-cat="systems">Kusto (KQL)</span>
+      <span class="skill-badge" data-cat="systems">Grafana</span>
+      <span class="skill-badge" data-cat="systems">Presto &amp; Hadoop</span>
+    </div>
+  </section>
+
+  <!-- EDUCATION & HONORS -->
+  <section class="section" id="education">
+    <div class="section-eyebrow gs-reveal">Education &amp; recognition</div>
+    <h2 class="section-title gs-reveal">Georgia Tech &amp; honors.</h2>
+
+    <div class="bento-grid">
+      <div class="bento-card span-6 gs-card">
+        <div class="bento-tag"><span class="dot"></span>Education</div>
+        <div class="bento-title">Georgia Institute of Technology</div>
+        <p class="bento-copy" style="margin-bottom: 12px;">
+          <strong>M.S. in Computer Science</strong>, Artificial Intelligence Specialization<br />
+          <span style="color: var(--text-muted);">Expected Spring 2027 · Atlanta, GA</span>
+        </p>
+        <p class="bento-copy">
+          <strong>B.S. in Computer Science</strong>, People &amp; Info-Networks · <strong>3.8 / 4.0 Major GPA</strong><br />
+          <span style="color: var(--text-muted);">Aug 2019 – May 2022 · Highest Honors</span>
+        </p>
+      </div>
+
+      <div class="bento-card span-6 gs-card">
+        <div class="bento-tag"><span class="dot amber"></span>Honors &amp; Leadership</div>
+        <div class="bento-title">Awards &amp; campus impact</div>
+        <p class="bento-copy" style="margin-bottom: 8px;">
+          <strong>2nd Place</strong>, American Express PI Hackathon (automated credit-card acquisition)<br />
+          <strong>Semifinalist</strong>, Georgia Tech InVenture Prize · <strong>CREATE-X</strong> Funded Founder ($15K+)
+        </p>
+        <p class="bento-copy">
+          <strong>Student Government Transfer Representative</strong>, Georgia Tech · <strong>Highest Honors</strong> (3.8 GPA)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / FOOTER -->
+  <footer class="footer-card">
+    <div class="cta-panel gs-reveal">
+      <h2>Get in touch.</h2>
+      <p>
+        Happy to talk about distributed systems, Kubernetes &amp; container runtimes, and AI infrastructure.
+      </p>
+      <div class="hero-cta-row" style="margin-bottom: 0;">
+        <button class="btn-primary" id="copyEmailFooter">gsuen961@gmail.com</button>
+        <a class="btn-glass" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">Download Resume PDF</a>
+        <a class="btn-glass" href="https://www.linkedin.com/in/GiSuen" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-glass" href="https://github.com/GiMoney" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      © 2026 Gi Suen · Atlanta, GA · Press ⌘K anywhere to jump or copy contact info
     </div>
   </footer>
 
+  <!-- SPOTLIGHT COMMAND PALETTE (⌘K) -->
   <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick command menu">
     <div class="cmd-modal">
-      <div class="cmd-head">
-        <input class="cmd-input" id="cmdInput" type="text" placeholder="Jump to a section or action..." autocomplete="off" />
-        <span class="cmd-sub">ESC</span>
+      <div class="cmd-input-wrap">
+        <span style="color:var(--text-muted);font-size:15px;">⌘</span>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="Type a command or jump to a section..." autocomplete="off" />
+        <span class="cmd-kbd">ESC</span>
       </div>
       <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
 
+  <!-- APPLE FROSTED LIGHTBOX -->
   <div class="lightbox-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-label="Image viewer">
-    <div class="lightbox-box">
-      <img class="lightbox-img" id="lightboxImg" src="images/kubecon-team.jpg" alt="Expanded gallery preview" />
+    <div class="lightbox-frame">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
       <div class="lightbox-bar">
-        <div id="lightboxCap"></div>
-        <div class="lightbox-btns">
-          <button class="lb-btn" id="lbPrev" type="button">Prev</button>
-          <button class="lb-btn" id="lbNext" type="button">Next</button>
-          <button class="lb-btn" id="lbClose" type="button">Close</button>
+        <div class="lightbox-cap" id="lightboxCap"></div>
+        <div class="lightbox-controls">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous image">Prev</button>
+          <button class="lb-btn" id="lbNext" aria-label="Next image">Next</button>
+          <button class="lb-btn" id="lbClose" aria-label="Close viewer">Esc</button>
         </div>
       </div>
     </div>
@@ -1569,7 +1261,7 @@
     const htmlEl = document.documentElement;
     function applyTheme(t) {
       htmlEl.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+      themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
       try { localStorage.setItem('gi-theme', t); } catch (_) {}
     }
     try {
@@ -1580,167 +1272,48 @@
       applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
+    document.querySelectorAll('.bento-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
     const TERM_OUTPUTS = {
-      whoami: `<span class="term-prompt">$</span> <span class="term-cmd">whoami --verbose</span>\nGi Suen | Software Engineer, Microsoft (AKS)\nLocation : Atlanta, GA\nEducation: Georgia Tech MSCS (AI, 2027), BSCS (3.8 GPA)\nFocus    : Kubernetes control planes, CRIU live migration, Go`,
-      oss: `<span class="term-prompt">$</span> <span class="term-cmd">gh search prs --author GiMoney</span>\nMERGED  Azure/azure-cli-extensions#9960  AKS Node Disruption Policy CLI\nOPEN    kubernetes/enhancements#6541     KEP-5823 CRIU restore staging\nOPEN    containerd/containerd#14690      CRI checkpoint archive validation\nOPEN    containerd/containerd#14689      runc-v2 CRIU dump.log isolation`,
-      scale: `<span class="term-prompt">$</span> <span class="term-cmd">kubectl get impact --all-regions</span>\nFLEET_SCALE     100,000+ clusters across 54+ regions\nCI_E2E_PASS     98.2% (108/110 across 54 CI builds)\nQUALITY_GATES   177 SQL SPs, 18 safety routes, 21 regions\nLIVE_MIGRATION  ~7s KEP-5823, 127.5 MiB CRIU RAM preserved`,
+      whoami: `<span class="term-prompt">$</span> <span class="term-cmd">whoami --verbose</span>\nGi Suen · Software Engineer @ Microsoft (AKS)\nLocation : Atlanta, GA\nEducation: Georgia Tech MSCS (AI, '27) · BSCS (3.8 GPA)\nFocus    : Kubernetes control planes, CRIU live migration, Go`,
+      oss: `<span class="term-prompt">$</span> <span class="term-cmd">gh search prs --author GiMoney</span>\n<span style="color:#d896ff;">MERGED</span>  Azure/azure-cli-extensions#9960  AKS Node Disruption Policy CLI\n<span style="color:#30d158;">OPEN  </span>  kubernetes/enhancements#6541     KEP-5823 CRIU restore staging\n<span style="color:#30d158;">OPEN  </span>  containerd/containerd#14690      CRI checkpoint archive validation\n<span style="color:#30d158;">OPEN  </span>  containerd/containerd#14689      runc-v2 CRIU dump.log isolation`,
+      scale: `<span class="term-prompt">$</span> <span class="term-cmd">kubectl get impact --all-regions</span>\nFLEET_SCALE     100,000+ clusters across 54+ regions\nCI_E2E_PASS     98.2% (108/110 across 54 CI builds)\nQUALITY_GATES   177 SQL SPs · 18 safety routes · 21 regions\nLIVE_MIGRATION  ~7s KEP-5823 · 127.5 MiB CRIU RAM intact`,
       contact: `<span class="term-prompt">$</span> <span class="term-cmd">cat contact.json</span>\n{\n  "email":    "gsuen961@gmail.com",\n  "github":   "github.com/GiMoney",\n  "linkedin": "linkedin.com/in/GiSuen",\n  "resume":   "gimoney.github.io/Gi_Suen_Resume_Dec_2026.pdf"\n}`
     };
     const termBody = document.getElementById('termBody');
     function setTerm(cmd) {
       termBody.innerHTML = TERM_OUTPUTS[cmd] || TERM_OUTPUTS.whoami;
-      document.querySelectorAll('.term-btn').forEach(b => b.classList.toggle('active', b.dataset.cmd === cmd));
+      document.querySelectorAll('.term-chip').forEach(c => c.classList.toggle('active', c.dataset.cmd === cmd));
     }
-    document.querySelectorAll('.term-btn').forEach(b => b.addEventListener('click', () => setTerm(b.dataset.cmd)));
+    document.querySelectorAll('.term-chip').forEach(c => c.addEventListener('click', () => setTerm(c.dataset.cmd)));
     setTerm('whoami');
 
-    const SYSTEMS = {
-      recovery: {
-        title: 'Cluster Recovery After Accidental Deletion',
-        desc: 'Deleting a managed Kubernetes cluster normally removes control-plane records permanently. I built the end-to-end recovery path that captures encrypted cluster snapshots at delete time, reconstructs clusters from durable blob storage, and resolves cross-service managed-identity restoration bugs with Azure Resource Manager.',
-        metrics: [
-          { val: 'Public Preview', lbl: 'Rollout stage' },
-          { val: '98.2%', lbl: 'CI E2E pass rate (54 builds)' },
-          { val: '4 Alerts', lbl: 'Production monitors and runbooks' }
-        ],
-        tags: ['Go', 'Azure Storage', 'Encryption', 'ARM', 'E2E CI'],
-        steps: [
-          { t: 'Encrypted delete-time capture', s: 'Persists encrypted cluster and node-pool specs before async deletion clears live records.' },
-          { t: 'Cross-service identity and purge sync', s: 'Coordinates managed-identity credentials and purge lifecycle with Azure Resource Manager.' },
-          { t: 'Zero-repair blob reconstruction', s: 'Restores control-plane state, Ready nodes, and workloads, verified at 108/110 passes in CI.' }
-        ]
-      },
-      disruption: {
-        title: 'Preventing Unplanned Node Restarts',
-        desc: 'Co-designed and launched Node Disruption Policy to Public Preview so cluster operators can reject API mutations that trigger VM reimages outside approved maintenance windows. Closed a reconciler bypass edge case, added 13 boundary regression tests, and shipped the Azure CLI extension (#9960).',
-        metrics: [
-          { val: 'Public Preview', lbl: 'Rollout stage' },
-          { val: '152 / week', lbl: 'Risky updates guarded' },
-          { val: '13 Tests', lbl: 'Boundary regressions added' }
-        ],
-        tags: ['Kubernetes API', 'Maintenance Windows', 'Reconciler Safety', 'Azure CLI'],
-        interactiveNdp: true
-      },
-      safety: {
-        title: 'Control-Plane Safety and CI Quality Gates',
-        desc: 'Completed 100% adoption (18/18 owned admin operations) of a PreCheck, HealthCheck, and Rollback framework across 4 rollout waves. Encoded production invariants into 3 automated CI gates so breaking database, route, or feature-flag changes fail before merge.',
-        metrics: [
-          { val: '18 / 18', lbl: 'Admin routes hardened' },
-          { val: '177 SPs', lbl: 'SQL procedures validated' },
-          { val: '21 Regions', lbl: 'Flag drift audited' }
-        ],
-        tags: ['CI Gates', 'SQL Compatibility', 'Rollback Safety', 'ETag Concurrency'],
-        steps: [
-          { t: 'SQL stored procedure signature gate', s: 'Checks 177 stored procedures on every PR for backward-compatible rolling upgrades.' },
-          { t: 'Admin safety contract check', s: 'Verifies all 18 owned admin routes implement PreCheck, HealthCheck, and safe rollback.' },
-          { t: 'Regional feature-flag drift check', s: 'Catches stale regional flags after auditing 21 regions during a ~5M/hr 404 spike.' }
-        ]
-      },
-      migration: {
-        title: 'Stateful Pod Live Migration',
-        desc: 'Long-running AI and stateful workloads lose hours of progress when nodes reboot for OS upgrades. I prototyped cross-node live container migration across upstream Kubernetes (KEP-5823), containerd/runc-v2, Kata Containers, and Linux CRIU, preserving live memory and submitting fixes upstream.',
-        metrics: [
-          { val: '~7 sec', lbl: 'KEP-5823 migration time' },
-          { val: '127.5 MiB', lbl: 'Live RAM preserved intact' },
-          { val: '3 PRs', lbl: 'Upstream K8s and containerd' }
-        ],
-        tags: ['Kubernetes KEP-5823', 'containerd', 'Linux CRIU', 'Kata Containers'],
-        steps: [
-          { t: 'Checkpoint live process memory', s: 'Freezes running container memory (127.5 MiB verified nonzero pages) via CRIU and containerd.' },
-          { t: 'Bounded staging and validation', s: 'Validates checkpoint archive paths and isolates dump logs cleanly across nodes (containerd #14690, #14689).' },
-          { t: 'Warm resume on destination node', s: 'Resumes execution in ~7 seconds instead of dropping training or session state on a cold restart.' }
-        ]
-      },
-      automation: {
-        title: 'Multi-Region Cluster Automation and Go CLI',
-        desc: 'Re-architected background automation spanning 100,000+ clusters across 54+ Azure regions to remove redundant operational actions. Built a scheduled SQL retention microservice that removed 250,000+ orphaned records, raised unit test coverage from under 50% to over 95%, and wrote a Go CLI for API-server code generation.',
-        metrics: [
-          { val: '100K+', lbl: 'Clusters automated' },
-          { val: '250K+', lbl: 'Orphaned SQL rows pruned' },
-          { val: '95%+', lbl: 'Unit test coverage' }
-        ],
-        tags: ['Go CLI', 'Code Generation', 'SQL Hygiene', 'OpenTelemetry'],
-        steps: [
-          { t: 'Regional control-plane loop cleanup', s: 'Eliminated redundant background operations across 54+ Azure regions and 100,000+ clusters.' },
-          { t: 'Scheduled SQL retention microservice', s: 'Pruned 250,000+ orphaned operation records with metrics and telemetry.' },
-          { t: 'Go API-server codegen CLI and tracing', s: 'Automated repetitive API scaffolding and migrated OpenTelemetry across 7 Go modules and Fleet.' }
-        ]
-      }
-    };
-
-    let ndpState = { inWindow: false, triggersReimage: true };
-    function renderNdpSim() {
-      const blocked = ndpState.triggersReimage && !ndpState.inWindow;
-      const reason = blocked
-        ? 'Operation requires a node reimage while no maintenance window is open.'
-        : (ndpState.triggersReimage
-          ? 'Active maintenance window is open, so the node reimage is permitted.'
-          : 'Operation is metadata-only and does not trigger a node reimage.');
-      return `
-        <div class="sim-panel">
-          <div class="sim-heading">Interactive Node Disruption Policy check</div>
-          <div class="sim-controls">
-            <button class="sim-toggle" type="button" id="simReimageBtn">Operation: ${ndpState.triggersReimage ? 'Triggers node reimage' : 'In-place metadata only'}</button>
-            <button class="sim-toggle" type="button" id="simWindowBtn">Window: ${ndpState.inWindow ? 'Inside maintenance window' : 'Outside maintenance window'}</button>
-          </div>
-          <div class="sim-output ${blocked ? 'blocked' : 'allowed'}">
-            <div><strong>Decision:</strong> ${blocked ? 'BLOCKED (OperationNotAllowed)' : 'ALLOWED'}</div>
-            <div style="margin-top:6px;">${reason}</div>
-          </div>
-        </div>
-      `;
-    }
-
-    const stage = document.getElementById('showcaseStage');
-    function renderSystem(key) {
-      const s = SYSTEMS[key];
-      const rightSide = s.interactiveNdp
-        ? renderNdpSim()
-        : `<ul class="step-list">${s.steps.map(st => `<li class="step-item"><div class="step-title">${st.t}</div><div class="step-sub">${st.s}</div></li>`).join('')}</ul>`;
-      stage.innerHTML = `
-        <div>
-          <h3>${s.title}</h3>
-          <p class="system-desc">${s.desc}</p>
-          <div class="sys-metrics">
-            ${s.metrics.map(m => `<div><div class="sys-m-val">${m.val}</div><div class="sys-m-lbl">${m.lbl}</div></div>`).join('')}
-          </div>
-          <div class="tag-row">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-        </div>
-        <div>${rightSide}</div>
-      `;
-      if (s.interactiveNdp) {
-        document.getElementById('simReimageBtn').addEventListener('click', () => { ndpState.triggersReimage = !ndpState.triggersReimage; renderSystem('disruption'); });
-        document.getElementById('simWindowBtn').addEventListener('click', () => { ndpState.inWindow = !ndpState.inWindow; renderSystem('disruption'); });
-      }
-    }
-    renderSystem('recovery');
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        renderSystem(btn.dataset.tab);
-      });
-    });
-
     const COMMANDS = [
-      { label: 'Download Resume (PDF)', sub: 'Dec 2026', run: () => window.open('Gi_Suen_Resume_Dec_2026.pdf', '_blank') },
+      { label: 'Download Resume (PDF)', sub: 'Dec 2026 · 1-page ATS', run: () => window.open('Gi_Suen_Resume_Dec_2026.pdf', '_blank') },
       { label: 'Copy Email Address', sub: 'gsuen961@gmail.com', run: copyEmail },
-      { label: 'Jump to KubeCon Photos', sub: 'Atlanta 2025', run: () => jumpTo('#moments') },
-      { label: 'Jump to Upstream Open Source', sub: 'K8s, containerd, Azure CLI', run: () => jumpTo('#opensource') },
-      { label: 'Jump to Systems Architecture', sub: 'Includes NDP simulator', run: () => jumpTo('#systems') },
-      { label: 'Jump to Work Experience', sub: 'Microsoft, Meta, Amex, 3M', run: () => jumpTo('#experience') },
-      { label: 'Jump to Graduate AI & Projects', sub: 'ARC-AGI, Guppy, OMSCSim', run: () => jumpTo('#projects') },
+      { label: 'Jump to KubeCon & Team Photos', sub: 'Microsoft Azure AKS · Atlanta', run: () => jumpTo('#moments') },
+      { label: 'Jump to Upstream Open Source PRs', sub: 'K8s · containerd · Azure CLI', run: () => jumpTo('#opensource') },
+      { label: 'Jump to Interactive Systems Deep Dive', sub: 'Architecture & NDP Simulator', run: () => jumpTo('#systems') },
+      { label: 'Jump to Impact Metrics', sub: '100K+ clusters · 98.2% CI', run: () => jumpTo('#impact') },
+      { label: 'Jump to Work Experience', sub: 'Microsoft · Meta · Amex · Distracti.bl · 3M · GT', run: () => jumpTo('#experience') },
+      { label: 'Jump to Projects & Live Demos', sub: 'Distributed ML · Guppy AI · Distracti.bl · Glass', run: () => jumpTo('#projects') },
+      { label: 'Open Distributed ML Repo', sub: 'CS 4675 · GitHub', run: () => window.open('https://github.com/GiMoney/CS4675-DistributedDataPoisoning', '_blank') },
       { label: 'Open GitHub Profile', sub: 'github.com/GiMoney', run: () => window.open('https://github.com/GiMoney', '_blank') },
       { label: 'Open LinkedIn Profile', sub: 'linkedin.com/in/GiSuen', run: () => window.open('https://www.linkedin.com/in/GiSuen', '_blank') },
       { label: 'Toggle Dark / Light Theme', sub: 'Switch appearance', run: () => themeBtn.click() }
     ];
+    let lenisInstance = null;
     function jumpTo(sel) {
       const el = document.querySelector(sel);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      if (!el) return;
+      if (lenisInstance) lenisInstance.scrollTo(el, { offset: -56 });
+      else el.scrollIntoView({ behavior: 'smooth' });
     }
     const cmdBackdrop = document.getElementById('cmdBackdrop');
     const cmdInput = document.getElementById('cmdInput');
@@ -1753,11 +1326,11 @@
       filteredCmds = COMMANDS.filter(c => (c.label + ' ' + c.sub).toLowerCase().includes(q));
       selIdx = Math.min(selIdx, Math.max(0, filteredCmds.length - 1));
       cmdList.innerHTML = filteredCmds.map((c, i) => `
-        <button class="cmd-item ${i === selIdx ? 'selected' : ''}" type="button" data-i="${i}">
+        <button class="cmd-item ${i === selIdx ? 'selected' : ''}" data-i="${i}">
           <span>${c.label}</span>
-          <span class="cmd-sub">${c.sub}</span>
+          <span class="cmd-item-sub">${c.sub}</span>
         </button>
-      `).join('') || '<div style="padding:12px;color:var(--text-muted);font-size:14px;">No matching commands</div>';
+      `).join('') || '<div style="padding:14px;color:var(--text-muted);font-size:13px;">No matching commands</div>';
       cmdList.querySelectorAll('.cmd-item').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = filteredCmds[Number(btn.dataset.i)];
@@ -1777,32 +1350,6 @@
     document.getElementById('cmdOpenBtn').addEventListener('click', openCmd);
     cmdBackdrop.addEventListener('click', e => { if (e.target === cmdBackdrop) closeCmd(); });
     cmdInput.addEventListener('input', () => { selIdx = 0; renderCmds(); });
-
-    const triggers = Array.from(document.querySelectorAll('[data-lightbox]'));
-    const lbBackdrop = document.getElementById('lightboxBackdrop');
-    const lbImg = document.getElementById('lightboxImg');
-    const lbCap = document.getElementById('lightboxCap');
-    let lbIdx = 0;
-
-    function openLightbox(i) {
-      lbIdx = (i + triggers.length) % triggers.length;
-      const el = triggers[lbIdx];
-      lbImg.src = el.getAttribute('data-lightbox');
-      lbImg.alt = el.getAttribute('data-caption') || '';
-      lbCap.textContent = `${lbIdx + 1} / ${triggers.length} | ${el.getAttribute('data-caption') || ''}`;
-      lbBackdrop.classList.add('open');
-    }
-    function closeLightbox() { lbBackdrop.classList.remove('open'); }
-
-    triggers.forEach((el, i) => el.addEventListener('click', () => openLightbox(i)));
-    document.querySelectorAll('[data-lightbox-ref]').forEach(btn => {
-      btn.addEventListener('click', () => openLightbox(Number(btn.getAttribute('data-lightbox-ref'))));
-    });
-    document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIdx - 1));
-    document.getElementById('lbNext').addEventListener('click', () => openLightbox(lbIdx + 1));
-    document.getElementById('lbClose').addEventListener('click', closeLightbox);
-    lbBackdrop.addEventListener('click', e => { if (e.target === lbBackdrop) closeLightbox(); });
-
     window.addEventListener('keydown', e => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -1812,10 +1359,302 @@
         else if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = Math.min(selIdx + 1, filteredCmds.length - 1); renderCmds(); }
         else if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = Math.max(selIdx - 1, 0); renderCmds(); }
         else if (e.key === 'Enter' && filteredCmds[selIdx]) { e.preventDefault(); const item = filteredCmds[selIdx]; closeCmd(); item.run(); }
-      } else if (lbBackdrop.classList.contains('open')) {
-        if (e.key === 'Escape') closeLightbox();
-        else if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
-        else if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+      }
+    });
+
+    // Interactive Apple Lightbox Viewer for all gallery & project visuals
+    (function initLightbox() {
+      const triggers = Array.from(document.querySelectorAll('[data-lightbox]'));
+      const backdrop = document.getElementById('lightboxBackdrop');
+      const imgEl = document.getElementById('lightboxImg');
+      const capEl = document.getElementById('lightboxCap');
+      if (!backdrop || !triggers.length) return;
+      let curIdx = 0;
+
+      function showAt(i) {
+        curIdx = (i + triggers.length) % triggers.length;
+        const el = triggers[curIdx];
+        imgEl.src = el.getAttribute('data-lightbox');
+        imgEl.alt = el.getAttribute('data-caption') || '';
+        capEl.textContent = `${curIdx + 1} / ${triggers.length} · ${el.getAttribute('data-caption') || ''}`;
+        backdrop.classList.add('open');
+      }
+      function closeLb() { backdrop.classList.remove('open'); }
+
+      triggers.forEach((el, i) => {
+        el.addEventListener('click', e => {
+          if (e.target.closest('a')) return;
+          showAt(i);
+        });
+      });
+      document.getElementById('lbPrev').addEventListener('click', () => showAt(curIdx - 1));
+      document.getElementById('lbNext').addEventListener('click', () => showAt(curIdx + 1));
+      document.getElementById('lbClose').addEventListener('click', closeLb);
+      backdrop.addEventListener('click', e => { if (e.target === backdrop) closeLb(); });
+      window.addEventListener('keydown', e => {
+        if (!backdrop.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') showAt(curIdx - 1);
+        else if (e.key === 'ArrowRight') showAt(curIdx + 1);
+      });
+    })();
+
+    (function initCanvas() {
+      const canvas = document.getElementById('cluster-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nodes = [], mouse = { x: -999, y: -999 };
+      function resize() {
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', e => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+      });
+      for (let i = 0; i < 42; i++) {
+        nodes.push({ x: Math.random() * (w || 1200), y: Math.random() * (h || 800), vx: (Math.random() - 0.5) * 0.34, vy: (Math.random() - 0.5) * 0.34, r: 1.6 + Math.random() * 1.7, hub: i % 8 === 0 });
+      }
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        const dark = htmlEl.getAttribute('data-theme') !== 'light';
+        for (const n of nodes) {
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+        }
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+            if (dist < 155) {
+              ctx.strokeStyle = `rgba(41, 151, 255, ${((1 - dist / 155) * (dark ? 0.24 : 0.16)).toFixed(3)})`;
+              ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+            }
+          }
+          const md = Math.hypot(nodes[i].x - mouse.x, nodes[i].y - mouse.y);
+          if (md < 180) {
+            ctx.strokeStyle = `rgba(191, 90, 242, ${((1 - md / 180) * 0.38).toFixed(3)})`;
+            ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+        }
+        for (const n of nodes) {
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.hub ? 3.2 : n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.hub ? '#30d158' : (dark ? 'rgba(147, 197, 253, 0.78)' : 'rgba(0, 113, 227, 0.6)');
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    const SYSTEMS = {
+      recovery: {
+        badge: 'Disaster Recovery · AKS',
+        title: 'Cluster Recovery After Accidental Deletion',
+        desc: 'Deleting a managed Kubernetes cluster normally destroys control-plane records permanently. I engineered an end-to-end recovery stack that captures encrypted cluster snapshots at delete time, reconstructs clusters from durable blob storage, and resolves cross-service managed-identity restoration bugs with Azure Resource Manager.',
+        metrics: [
+          { val: 'Preview', lbl: 'Public Preview Rollout' },
+          { val: '98.2%', lbl: 'CI E2E Pass (54 builds)' },
+          { val: '4 Alerts', lbl: 'Monitors + Runbooks' }
+        ],
+        tags: ['Go', 'Azure Storage', 'Encryption', 'ARM Integration', 'E2E CI'],
+        diagram: `
+          <div class="flow-step"><div class="flow-icon">01</div><div><div class="flow-title">Encrypted Delete-Time Capture</div><div class="flow-sub">Persists encrypted cluster &amp; node-pool intent before async deletion removes live records</div></div></div>
+          <div class="flow-step"><div class="flow-icon purple">02</div><div><div class="flow-title">Cross-Service Identity &amp; Purge Sync</div><div class="flow-sub">Coordinates managed-identity credentials and purge lifecycle across Azure Resource Manager</div></div></div>
+          <div class="flow-step"><div class="flow-icon green">03</div><div><div class="flow-title">Zero-Repair Blob Reconstruction</div><div class="flow-sub">Restores cluster state, Ready nodes &amp; workloads, verified at 108/110 passes in CI</div></div></div>
+        `
+      },
+      disruption: {
+        badge: 'Public Preview · Kubernetes APIs',
+        title: 'Preventing Unplanned Node Restarts',
+        desc: 'Co-designed and launched Node Disruption Policy to Public Preview so cluster operators can block API mutations that would silently trigger VM reimages outside approved maintenance windows. Closed a reconciler bypass edge case, added 13 boundary regression tests, and shipped the Azure CLI extension (#9960).',
+        metrics: [
+          { val: 'Preview', lbl: 'Publicly Launched' },
+          { val: '152/wk', lbl: 'Risky Updates Guarded' },
+          { val: '13 Tests', lbl: 'Boundary Regressions' }
+        ],
+        tags: ['Kubernetes API', 'Maintenance Windows', 'Reconciler Safety', 'Azure CLI'],
+        interactiveNdp: true
+      },
+      safety: {
+        badge: 'Production Reliability · Automated Gates',
+        title: 'Control-Plane Safety & CI Quality Gates',
+        desc: 'Completed 100% adoption (18/18 owned admin operations) of a PreCheck/HealthCheck/Rollback safety framework across 4 rollout waves, and encoded production invariants into 3 automated CI gates so breaking database, route, or feature-flag changes cannot ship.',
+        metrics: [
+          { val: '18 / 18', lbl: 'Hardened Admin Ops' },
+          { val: '177 SPs', lbl: 'SQL Gate Coverage' },
+          { val: '21 Regions', lbl: 'Flag Drift Audited' }
+        ],
+        tags: ['CI/CD Gates', 'SQL Compatibility', 'Rollback Safety', 'ETag Concurrency'],
+        diagram: `
+          <div class="flow-step"><div class="flow-icon green">✓</div><div><div class="flow-title">Gate 1: SQL Stored Procedure Signature CI</div><div class="flow-sub">Validates 177 stored procedures on every PR for mixed-version rollout compatibility</div></div></div>
+          <div class="flow-step"><div class="flow-icon green">✓</div><div><div class="flow-title">Gate 2: Admin Safety Contract Guard</div><div class="flow-sub">Enforces 18/18 owned routes implement PreCheck, HealthCheck &amp; safe Rollback</div></div></div>
+          <div class="flow-step"><div class="flow-icon green">✓</div><div><div class="flow-title">Gate 3: Regional Feature-Flag Drift Check</div><div class="flow-sub">Prevents stale regional flags after auditing 21 regions during a ~5M/hr 404 storm</div></div></div>
+        `
+      },
+      migration: {
+        badge: 'Next-Gen AI Workloads · Upstream K8s',
+        title: 'Stateful Pod Live Migration',
+        desc: 'Long-running AI and stateful workloads lose hours of progress when nodes reboot for OS upgrades. I prototyped cross-node live container migration across upstream Kubernetes (KEP-5823), containerd/runc-v2, Kata Containers, and Linux CRIU, preserving live process memory and contributing fixes upstream.',
+        metrics: [
+          { val: '~7 sec', lbl: 'KEP-5823 Migration' },
+          { val: '127.5 MiB', lbl: 'Live RAM Preserved' },
+          { val: '3 PRs', lbl: 'K8s & containerd Upstream' }
+        ],
+        tags: ['Kubernetes KEP-5823', 'containerd', 'Linux CRIU', 'Kata Containers', 'AI Workloads'],
+        diagram: `
+          <div class="flow-step"><div class="flow-icon">01</div><div><div class="flow-title">Checkpoint Live Process State</div><div class="flow-sub">Freezes running container memory (127.5 MiB verified nonzero pages) via CRIU / containerd</div></div></div>
+          <div class="flow-step"><div class="flow-icon purple">02</div><div><div class="flow-title">Bounded Staging &amp; Cross-Node Transfer</div><div class="flow-sub">Validates archive paths &amp; stages checkpoints cleanly across nodes (upstream containerd #14690)</div></div></div>
+          <div class="flow-step"><div class="flow-icon green">03</div><div><div class="flow-title">Warm Resume vs. Cold Restart</div><div class="flow-sub">Resumes in-memory execution (~7s upstream KEP-5823) instead of losing AI training/session state</div></div></div>
+        `
+      },
+      automation: {
+        badge: 'Multi-Region Scale · Tooling',
+        title: '100,000+ Cluster Automation & Go Codegen CLI',
+        desc: 'Re-architected multi-region background automation spanning 100,000+ clusters across 54+ Azure regions to strip redundant operations. Designed a scheduled SQL retention microservice removing 250,000+ orphaned records, raised unit test coverage from <50% to 95%+, and built a Go CLI automating API-server code generation.',
+        metrics: [
+          { val: '100K+', lbl: 'Clusters Automated' },
+          { val: '250K+', lbl: 'Orphaned Rows Pruned' },
+          { val: '95%+', lbl: 'Unit Test Coverage' }
+        ],
+        tags: ['Go CLI', 'Code Generation', 'SQL Hygiene', 'Multi-Region', 'OpenTelemetry'],
+        diagram: `
+          <div class="flow-step"><div class="flow-icon">01</div><div><div class="flow-title">Regional Control-Plane Automation</div><div class="flow-sub">Streamlined background action loops across 54+ regions &amp; 100,000+ managed clusters</div></div></div>
+          <div class="flow-step"><div class="flow-icon purple">02</div><div><div class="flow-title">Automated SQL Retention Microservice</div><div class="flow-sub">Pruned 250,000+ orphaned operation rows with continuous telemetry &amp; metrics</div></div></div>
+          <div class="flow-step"><div class="flow-icon green">03</div><div><div class="flow-title">Go API-Server Codegen CLI + Tracing</div><div class="flow-sub">Automated repetitive API boilerplate &amp; migrated OpenTelemetry across 7 Go modules + Fleet</div></div></div>
+        `
+      }
+    };
+
+    let ndpState = { inWindow: false, triggersReimage: true };
+    function renderNdpSim() {
+      const blocked = ndpState.triggersReimage && !ndpState.inWindow;
+      return `
+        <div class="sim-box">
+          <div style="font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;">Interactive Policy Evaluator</div>
+          <div class="sim-controls">
+            <button class="sim-toggle ${ndpState.triggersReimage ? 'on' : ''}" id="simReimageBtn">Operation: ${ndpState.triggersReimage ? 'Triggers Node Reimage' : 'In-Place Metadata Only'}</button>
+            <button class="sim-toggle ${ndpState.inWindow ? 'on' : ''}" id="simWindowBtn">Window: ${ndpState.inWindow ? 'Inside Maintenance Window' : 'Outside Maintenance Window'}</button>
+          </div>
+          <div class="sim-result ${blocked ? 'blocked' : 'allowed'}">
+            <div><strong>Decision:</strong> ${blocked ? 'BLOCKED (OperationNotAllowed)' : 'ALLOWED (Safe to Proceed)'}</div>
+            <div style="margin-top:6px;opacity:0.9;">
+              ${blocked
+                ? 'Code: OperationBlockedByNodeDisruptionPolicy<br/>Reason: Reimage requested outside approved maintenance window. Returns next-open window + remediation guidance.'
+                : (ndpState.triggersReimage ? 'Reason: Active maintenance window is open, so the node reimage is permitted.' : 'Reason: Operation does not cause node disruption and is allowed immediately.')}
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);">Click either button above to simulate real-time Kubernetes admission/policy enforcement.</div>
+        </div>
+      `;
+    }
+
+    const stage = document.getElementById('showcaseStage');
+    function renderTab(key) {
+      const s = SYSTEMS[key];
+      stage.innerHTML = `
+        <div>
+          <div class="stage-badge">${s.badge}</div>
+          <h3 class="stage-title">${s.title}</h3>
+          <p class="stage-desc">${s.desc}</p>
+          <div class="stage-metrics">${s.metrics.map(m => `<div class="stage-metric"><div class="stage-metric-val">${m.val}</div><div class="stage-metric-lbl">${m.lbl}</div></div>`).join('')}</div>
+          <div class="stage-tags">${s.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>
+        </div>
+        <div class="diagram-panel" id="diagramPanel">${s.interactiveNdp ? renderNdpSim() : s.diagram}</div>
+      `;
+      if (s.interactiveNdp) bindNdpButtons();
+      if (window.gsap) gsap.fromTo(stage.children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: 'power3.out' });
+    }
+    function bindNdpButtons() {
+      const rBtn = document.getElementById('simReimageBtn'), wBtn = document.getElementById('simWindowBtn');
+      if (rBtn) rBtn.onclick = () => { ndpState.triggersReimage = !ndpState.triggersReimage; document.getElementById('diagramPanel').innerHTML = renderNdpSim(); bindNdpButtons(); };
+      if (wBtn) wBtn.onclick = () => { ndpState.inWindow = !ndpState.inWindow; document.getElementById('diagramPanel').innerHTML = renderNdpSim(); bindNdpButtons(); };
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+        renderTab(btn.dataset.tab);
+      });
+    });
+    renderTab('recovery');
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const f = pill.dataset.filter;
+        document.querySelectorAll('.skill-badge').forEach(badge => {
+          badge.classList.remove('dim', 'hi');
+          if (f !== 'all') badge.classList.add(badge.dataset.cat === f ? 'hi' : 'dim');
+        });
+      });
+    });
+
+    function animateCounter(el) {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      const target = parseFloat(el.dataset.target), suffix = el.dataset.suffix || '', start = performance.now(), dur = 1100;
+      function step(now) {
+        const p = Math.min((now - start) / dur, 1), val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = val.toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    function triggerCharts() {
+      const ring = document.getElementById('ciRing');
+      if (ring && !ring.dataset.done) { ring.dataset.done = '1'; ring.style.strokeDashoffset = String(283 * (1 - parseFloat(ring.dataset.pct) / 100)); }
+      document.querySelectorAll('.bar-fill').forEach(bar => { if (!bar.dataset.done) { bar.dataset.done = '1'; bar.style.width = bar.dataset.width; } });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const prog = document.getElementById('scrollProgress');
+      window.addEventListener('scroll', () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
+      }, { passive: true });
+
+      if (window.Lenis) {
+        lenisInstance = new Lenis({ duration: 1.05, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+        if (window.gsap && window.ScrollTrigger) {
+          lenisInstance.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add(time => lenisInstance.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(t) { lenisInstance.raf(t); requestAnimationFrame(raf); }
+          requestAnimationFrame(raf);
+        }
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+          a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) { e.preventDefault(); lenisInstance.scrollTo(target, { offset: -56 }); }
+          });
+        });
+      }
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.gs-hero', { opacity: 0, y: 24, duration: 0.85, stagger: 0.09, ease: 'power3.out', clearProps: 'transform' });
+        gsap.to('.hero-aurora', { yPercent: 24, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+        document.querySelectorAll('.gs-reveal').forEach(el => {
+          gsap.from(el, { opacity: 0, y: 24, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+        });
+        document.querySelectorAll('.gs-card').forEach((card, i) => {
+          gsap.from(card, { opacity: 0, y: 26, scale: 0.985, duration: 0.65, delay: (i % 3) * 0.05, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 90%', once: true } });
+        });
+        ScrollTrigger.create({
+          trigger: '#impact', start: 'top 80%', once: true,
+          onEnter: () => { document.querySelectorAll('#impact .counter').forEach(animateCounter); triggerCharts(); }
+        });
+        document.querySelectorAll('.hero .counter').forEach(animateCounter);
+      } else {
+        document.querySelectorAll('.counter').forEach(animateCounter);
+        triggerCharts();
       }
     });
   </script>
