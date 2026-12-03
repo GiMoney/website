@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gi Suen — Distributed Systems &amp; Kubernetes Engineer</title>
-  <meta name="description" content="Gi Suen — Software Engineer building large-scale Kubernetes control planes, disaster recovery, and distributed reliability systems at Microsoft (AKS). Georgia Tech MSCS (AI)." />
-  <meta property="og:title" content="Gi Suen — Distributed Systems &amp; Kubernetes Engineer" />
-  <meta property="og:description" content="Building resilient cloud infrastructure across 100,000+ Kubernetes clusters and 54+ regions." />
-  <meta property="og:image" content="images/gichun.jpg" />
+  <meta name="description" content="Gi Suen — Software Engineer at Microsoft (Azure Kubernetes Service) and upstream Kubernetes & containerd contributor. Georgia Tech MSCS (AI)." />
+  <meta property="og:title" content="Gi Suen — Distributed Systems & Kubernetes Engineer" />
+  <meta property="og:description" content="Building resilient cloud infrastructure across 100,000+ Kubernetes clusters, contributing upstream to Kubernetes & containerd." />
+  <meta property="og:image" content="images/profile.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -20,357 +20,208 @@
   <style>
     :root {
       --bg: #000000;
-      --bg-elevated: #0a0a0c;
+      --bg-elevated: #0a0a0d;
       --surface: rgba(255, 255, 255, 0.045);
-      --surface-hover: rgba(255, 255, 255, 0.075);
-      --surface-strong: rgba(28, 28, 32, 0.78);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --surface-strong: rgba(22, 22, 26, 0.88);
       --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      --border-strong: rgba(255, 255, 255, 0.20);
       --text: #f5f5f7;
       --text-secondary: #a1a1a6;
       --text-muted: #6e6e73;
       --accent: #2997ff;
-      --accent-glow: rgba(41, 151, 255, 0.32);
+      --accent-glow: rgba(41, 151, 255, 0.34);
       --teal: #30d158;
       --purple: #bf5af2;
       --amber: #ffd60a;
       --coral: #ff453a;
-      --nav-bg: rgba(12, 12, 14, 0.72);
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --nav-bg: rgba(10, 10, 12, 0.72);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
       --radius: 26px;
-      --radius-sm: 16px;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
       --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
     }
 
     [data-theme="light"] {
       --bg: #fbfbfd;
-      --bg-elevated: #f5f5f7;
-      --surface: rgba(255, 255, 255, 0.85);
+      --bg-elevated: #f2f2f7;
+      --surface: rgba(255, 255, 255, 0.86);
       --surface-hover: rgba(255, 255, 255, 0.98);
-      --surface-strong: rgba(255, 255, 255, 0.92);
+      --surface-strong: rgba(255, 255, 255, 0.96);
       --border: rgba(0, 0, 0, 0.08);
-      --border-strong: rgba(0, 0, 0, 0.16);
+      --border-strong: rgba(0, 0, 0, 0.18);
       --text: #1d1d1f;
       --text-secondary: #515154;
       --text-muted: #6e6e73;
       --accent: #0071e3;
       --accent-glow: rgba(0, 113, 227, 0.22);
       --teal: #15803d;
-      --purple: #9333ea;
+      --purple: #7e22ce;
       --amber: #b45309;
       --coral: #dc2626;
       --nav-bg: rgba(251, 251, 253, 0.78);
-      --shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: auto; font-family: var(--font-sans); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body { background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.35s ease, color 0.35s ease; }
 
-    /* Scroll progress hairline */
     .scroll-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      width: 0%;
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
       background: linear-gradient(90deg, #2997ff, #bf5af2, #30d158);
-      z-index: 1200;
-      pointer-events: none;
+      z-index: 1200; pointer-events: none;
     }
 
     /* Apple Liquid Glass Nav */
     .nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 56px;
-      z-index: 1000;
+      position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 1000;
       background: var(--nav-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
       border-bottom: 1px solid var(--border);
-      transition: background 0.3s ease, border-color 0.3s ease;
     }
     .nav-inner {
-      max-width: 1120px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--text); font-weight: 600; font-size: 15px; letter-spacing: -0.02em;
     }
-    .brand-dot {
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: var(--teal);
-      box-shadow: 0 0 12px var(--teal);
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px var(--teal); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 13px; font-weight: 500; transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .cmd-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-secondary); font-family: var(--font-mono); font-size: 11.5px;
+      cursor: pointer; transition: all 0.2s ease;
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .cmd-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); }
     .theme-btn {
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; display: grid; place-items: center; font-size: 14px;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .theme-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); transform: scale(1.05); }
+    .theme-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); transform: scale(1.06); }
     .pill-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 600; text-decoration: none;
       transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
     .pill-cta:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
 
     /* Hero */
     .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 108px 24px 72px;
-      overflow: hidden;
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 104px 24px 72px; overflow: hidden;
     }
     #cluster-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      opacity: 0.72;
-      pointer-events: none;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 0; opacity: 0.7; pointer-events: none;
     }
-    [data-theme="light"] #cluster-canvas { opacity: 0.42; }
+    [data-theme="light"] #cluster-canvas { opacity: 0.38; }
     .hero-aurora {
-      position: absolute;
-      width: 820px; height: 520px;
-      top: 10%; left: 50%;
-      transform: translateX(-50%);
+      position: absolute; width: 880px; height: 540px; top: 8%; left: 50%; transform: translateX(-50%);
       background: radial-gradient(ellipse at 35% 40%, rgba(41, 151, 255, 0.24), transparent 58%),
                   radial-gradient(ellipse at 68% 45%, rgba(191, 90, 242, 0.20), transparent 55%),
                   radial-gradient(ellipse at 50% 72%, rgba(48, 209, 88, 0.12), transparent 55%);
-      filter: blur(64px);
-      z-index: 0;
-      pointer-events: none;
+      filter: blur(66px); z-index: 0; pointer-events: none;
     }
     .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 960px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      position: relative; z-index: 2; max-width: 960px;
+      text-align: center; display: flex; flex-direction: column; align-items: center;
     }
     .avatar-ring {
-      position: relative;
-      width: 112px; height: 112px;
-      padding: 3px;
-      border-radius: 50%;
+      width: 124px; height: 124px; padding: 3px; border-radius: 50%;
       background: linear-gradient(135deg, #2997ff, #bf5af2, #30d158);
-      margin-bottom: 22px;
-      box-shadow: 0 18px 44px rgba(41, 151, 255, 0.28);
+      margin-bottom: 22px; box-shadow: 0 20px 50px rgba(41, 151, 255, 0.3);
     }
     .avatar-ring img {
-      width: 100%; height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      background: #111;
-      border: 3px solid var(--bg);
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top;
+      display: block; background: #111; border: 3px solid var(--bg);
     }
     .eyebrow-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+      padding: 6px 15px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 20px;
     }
     .eyebrow-pill strong { color: var(--text); font-weight: 600; }
     .hero h1 {
-      font-size: clamp(44px, 7.6vw, 84px);
-      font-weight: 700;
-      letter-spacing: -0.045em;
-      line-height: 1.03;
-      margin-bottom: 18px;
+      font-size: clamp(44px, 7.4vw, 84px); font-weight: 700;
+      letter-spacing: -0.045em; line-height: 1.03; margin-bottom: 18px;
       background: linear-gradient(180deg, #ffffff 25%, #a1a1aa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     [data-theme="light"] .hero h1 {
       background: linear-gradient(180deg, #0f172a 20%, #475569 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero-gradient-word {
-      background: linear-gradient(90deg, #2997ff 0%, #9b72ff 50%, #30d158 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: linear-gradient(90deg, #2997ff 0%, #a78bfa 50%, #30d158 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero-sub {
-      max-width: 680px;
-      font-size: clamp(17px, 2.2vw, 22px);
-      line-height: 1.45;
-      letter-spacing: -0.015em;
-      color: var(--text-secondary);
-      margin-bottom: 32px;
-      font-weight: 400;
+      max-width: 700px; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.46;
+      letter-spacing: -0.015em; color: var(--text-secondary); margin-bottom: 30px;
     }
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 42px;
-    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-bottom: 38px; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 24px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 23px; border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 15px; font-weight: 600; text-decoration: none; border: none; cursor: pointer;
       transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
     }
     .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 14px 34px var(--accent-glow); }
     .btn-glass {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 500;
-      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 20px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); backdrop-filter: blur(16px); color: var(--text);
+      font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer;
       transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
     }
     .btn-glass:hover { transform: translateY(-2px); background: var(--surface-hover); border-color: var(--border-strong); }
 
     .hero-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(130px, 1fr));
-      gap: 12px;
-      width: 100%;
-      max-width: 780px;
-      padding: 16px 20px;
-      border-radius: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(18px);
+      display: grid; grid-template-columns: repeat(4, minmax(130px, 1fr)); gap: 12px;
+      width: 100%; max-width: 800px; padding: 16px 20px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(18px);
     }
     .strip-stat { text-align: center; }
-    .strip-val { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
+    .strip-val { font-size: 23px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
     .strip-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
     /* Sections */
-    .section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 96px 24px;
-    }
+    .section { max-width: 1120px; margin: 0 auto; padding: 92px 24px; }
     .section-eyebrow {
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 10px;
+      font-size: 13px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px;
     }
     .section-title {
-      font-size: clamp(32px, 4.6vw, 52px);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      margin-bottom: 14px;
+      font-size: clamp(32px, 4.5vw, 50px); font-weight: 700;
+      letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 14px;
     }
-    .section-desc {
-      max-width: 680px;
-      font-size: 18px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-      margin-bottom: 44px;
-    }
+    .section-desc { max-width: 680px; font-size: 17.5px; line-height: 1.5; color: var(--text-secondary); margin-bottom: 40px; }
 
-    /* Apple Bento Grid */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-    }
+    /* Bento Grid */
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
     .bento-card {
-      position: relative;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 28px;
-      overflow: hidden;
+      position: relative; border-radius: var(--radius); background: var(--surface);
+      border: 1px solid var(--border); padding: 28px; overflow: hidden;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
     }
     .bento-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(41, 151, 255, 0.12), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
     }
     .bento-card:hover::before { opacity: 1; }
     .bento-card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--surface-hover); }
@@ -383,353 +234,266 @@
     .span-12 { grid-column: span 12; }
 
     .bento-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 14px;
     }
     .bento-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
     .bento-tag .dot.green { background: var(--teal); }
     .bento-tag .dot.purple { background: var(--purple); }
     .bento-tag .dot.amber { background: var(--amber); }
 
-    .bento-num {
-      font-size: clamp(36px, 4.4vw, 56px);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      margin-bottom: 10px;
-    }
+    .bento-num { font-size: clamp(36px, 4.4vw, 54px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 10px; }
     .bento-num.blue { background: linear-gradient(135deg, #60a5fa, #2997ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .bento-num.green { background: linear-gradient(135deg, #4ade80, #30d158); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .bento-num.purple { background: linear-gradient(135deg, #c084fc, #2997ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .bento-num.amber { background: linear-gradient(135deg, #fbbf24, #fb923c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-    .bento-title {
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    .bento-copy {
-      font-size: 14.5px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-    }
+    .bento-title { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .bento-copy { font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+    .bento-copy strong { color: var(--text); font-weight: 600; }
 
-    /* Ring Gauge inside Bento */
-    .ring-row {
-      display: flex;
-      align-items: center;
-      gap: 22px;
+    /* Now / About Card with real portrait */
+    .now-grid { display: grid; grid-template-columns: 168px 1fr; gap: 24px; align-items: center; }
+    .portrait-frame {
+      width: 168px; height: 168px; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border-strong); flex-shrink: 0;
     }
-    .ring-svg { width: 106px; height: 106px; flex-shrink: 0; transform: rotate(-90deg); }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+    /* Interactive Terminal Card */
+    .terminal-card {
+      padding: 0; background: #0c0d10; border: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-direction: column;
+    }
+    [data-theme="light"] .terminal-card { background: #14161c; color: #f5f5f7; }
+    .term-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+    .term-dots { display: flex; gap: 7px; }
+    .term-dots span { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .term-dots span:nth-child(1) { background: #ff5f56; }
+    .term-dots span:nth-child(2) { background: #ffbd2e; }
+    .term-dots span:nth-child(3) { background: #27c93f; }
+    .term-title { font-family: var(--font-mono); font-size: 11.5px; color: #8e8e93; }
+    .term-body {
+      padding: 16px 18px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6;
+      color: #e5e7eb; min-height: 158px; white-space: pre-wrap;
+    }
+    .term-prompt { color: #30d158; font-weight: 600; }
+    .term-cmd { color: #60a5fa; }
+    .term-actions {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .term-chip {
+      padding: 5px 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+      color: #d1d5db; font-family: var(--font-mono); font-size: 11.5px;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .term-chip:hover, .term-chip.active { background: rgba(41, 151, 255, 0.22); border-color: #2997ff; color: #fff; }
+
+    /* Ring Gauge & Coverage Bars */
+    .ring-row { display: flex; align-items: center; gap: 22px; }
+    .ring-wrap { position: relative; width: 106px; height: 106px; flex-shrink: 0; }
+    .ring-svg { width: 106px; height: 106px; transform: rotate(-90deg); }
     .ring-bg { fill: none; stroke: var(--border); stroke-width: 9; }
     .ring-fg {
-      fill: none;
-      stroke: url(#ringGrad);
-      stroke-width: 9;
-      stroke-linecap: round;
-      stroke-dasharray: 283;
-      stroke-dashoffset: 283;
+      fill: none; stroke: url(#ringGrad); stroke-width: 9; stroke-linecap: round;
+      stroke-dasharray: 283; stroke-dashoffset: 283;
       transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .ring-wrap { position: relative; width: 106px; height: 106px; flex-shrink: 0; }
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    /* Mini Bar Chart in Bento */
+    .ring-center { position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
     .coverage-bars { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
     .bar-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
-    .bar-lbl { width: 72px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 11.5px; }
+    .bar-lbl { width: 64px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 11.5px; }
     .bar-track { flex: 1; height: 10px; border-radius: 999px; background: var(--border); overflow: hidden; }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
     .bar-fill.muted { background: #64748b; }
     .bar-fill.green { background: linear-gradient(90deg, #2997ff, #30d158); }
     .bar-val { width: 46px; text-align: right; font-weight: 600; font-family: var(--font-mono); font-size: 12px; }
 
+    /* Open Source PR Cards */
+    .oss-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .oss-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      padding: 22px 24px; border-radius: 22px; background: var(--surface);
+      border: 1px solid var(--border); text-decoration: none; color: inherit;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .oss-card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--surface-hover); }
+    .oss-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .oss-repo { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    .pr-badge {
+      padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono);
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .pr-badge.merged { background: rgba(191, 90, 242, 0.18); color: #d896ff; border: 1px solid rgba(191, 90, 242, 0.4); }
+    [data-theme="light"] .pr-badge.merged { color: #7e22ce; }
+    .pr-badge.open { background: rgba(48, 209, 88, 0.16); color: var(--teal); border: 1px solid rgba(48, 209, 88, 0.35); }
+    .pr-badge.research { background: rgba(41, 151, 255, 0.16); color: var(--accent); border: 1px solid rgba(41, 151, 255, 0.35); }
+    .oss-title { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--text); }
+    .oss-desc { font-size: 13.5px; line-height: 1.5; color: var(--text-secondary); }
+    .oss-foot { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; }
+
     /* Interactive Systems Showcase */
     .tabs-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 6px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      margin-bottom: 24px;
+      display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 24px;
     }
     .tab-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.22s ease, color 0.22s ease;
+      padding: 9px 18px; border-radius: 999px; border: none; background: transparent;
+      color: var(--text-secondary); font-family: var(--font-sans); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; transition: background 0.22s ease, color 0.22s ease;
     }
-    .tab-btn.active {
-      background: var(--text);
-      color: var(--bg);
-      font-weight: 600;
-    }
+    .tab-btn.active { background: var(--text); color: var(--bg); font-weight: 600; }
     .tab-btn:not(.active):hover { color: var(--text); }
 
     .showcase-stage {
-      border-radius: 30px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 36px;
-      align-items: center;
-      box-shadow: var(--shadow);
+      border-radius: 30px; background: var(--surface); border: 1px solid var(--border);
+      padding: 36px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px;
+      align-items: center; box-shadow: var(--shadow);
     }
     .stage-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(41, 151, 255, 0.14);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(41, 151, 255, 0.14); color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 14px;
     }
-    .stage-title {
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-    .stage-desc {
-      font-size: 15.5px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-    .stage-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .stage-metric {
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-    }
+    .stage-title { font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 14px; }
+    .stage-desc { font-size: 15.5px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 20px; }
+    .stage-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .stage-metric { padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
     [data-theme="light"] .stage-metric { background: rgba(15, 23, 42, 0.03); }
     .stage-metric-val { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
     .stage-metric-lbl { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
     .stage-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
+    .chip { padding: 5px 11px; border-radius: 999px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); }
 
-    /* Visual Diagram Panel inside Showcase */
     .diagram-panel {
-      border-radius: 22px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 24px;
-      min-height: 310px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 14px;
+      border-radius: 22px; background: var(--bg-elevated); border: 1px solid var(--border);
+      padding: 24px; min-height: 310px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
     }
-    .flow-step {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
+    .flow-step { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
     .flow-icon {
-      width: 34px; height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 13px;
-      background: rgba(41, 151, 255, 0.16);
-      color: var(--accent);
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      font-family: var(--font-mono); font-weight: 700; font-size: 13px;
+      background: rgba(41, 151, 255, 0.16); color: var(--accent); flex-shrink: 0;
     }
     .flow-icon.green { background: rgba(48, 209, 88, 0.16); color: var(--teal); }
     .flow-icon.purple { background: rgba(191, 90, 242, 0.16); color: var(--purple); }
     .flow-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
     .flow-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
-    /* Interactive NDP Simulator inside Diagram */
     .sim-box { display: flex; flex-direction: column; gap: 12px; }
     .sim-controls { display: flex; gap: 8px; flex-wrap: wrap; }
     .sim-toggle {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      flex: 1; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
     }
     .sim-toggle.on { border-color: var(--accent); background: rgba(41, 151, 255, 0.16); color: var(--accent); }
-    .sim-result {
-      padding: 16px;
-      border-radius: 14px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.55;
-      border: 1px solid var(--border);
-    }
+    .sim-result { padding: 16px; border-radius: 14px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; border: 1px solid var(--border); }
     .sim-result.blocked { background: rgba(255, 69, 58, 0.10); border-color: rgba(255, 69, 58, 0.35); color: #ff6961; }
     .sim-result.allowed { background: rgba(48, 209, 88, 0.10); border-color: rgba(48, 209, 88, 0.35); color: var(--teal); }
 
     /* Experience Timeline */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .timeline { display: flex; flex-direction: column; gap: 16px; }
     .exp-card {
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 28px 30px;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
+      padding: 28px 30px; transition: border-color 0.25s ease, transform 0.25s ease;
     }
     .exp-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-    .exp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
+    .exp-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
     .exp-company { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
     .exp-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
     .exp-role { font-size: 15px; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
     .exp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-    .exp-list li {
-      position: relative;
-      padding-left: 18px;
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-    }
-    .exp-list li::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 9px;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
+    .exp-list li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+    .exp-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .exp-list li strong { color: var(--text); font-weight: 600; }
 
-    /* Interactive Skill Filter */
+    /* Skill Matrix */
     .skill-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .filter-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-secondary); font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s ease;
     }
     .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .skill-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
     .skill-badge {
-      padding: 10px 16px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text);
+      padding: 10px 16px; border-radius: 14px; background: var(--surface);
+      border: 1px solid var(--border); font-size: 13.5px; font-weight: 500; color: var(--text);
       transition: all 0.25s ease;
     }
     .skill-badge.dim { opacity: 0.22; transform: scale(0.96); }
     .skill-badge.hi { border-color: var(--accent); background: rgba(41, 151, 255, 0.12); }
 
-    /* Footer */
-    .footer-card {
-      max-width: 1120px;
-      margin: 0 auto 64px;
-      padding: 0 24px;
+    /* Spotlight Command Palette (⌘K) */
+    .cmd-backdrop {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      display: none; align-items: flex-start; justify-content: center;
+      padding: 14vh 20px 20px;
     }
+    .cmd-backdrop.open { display: flex; }
+    .cmd-modal {
+      width: 100%; max-width: 560px; border-radius: 20px;
+      background: var(--surface-strong); border: 1px solid var(--border-strong);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65); overflow: hidden;
+    }
+    .cmd-input-wrap {
+      display: flex; align-items: center; gap: 10px;
+      padding: 15px 18px; border-bottom: 1px solid var(--border);
+    }
+    .cmd-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text); font-family: var(--font-sans); font-size: 15.5px;
+    }
+    .cmd-kbd {
+      font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+      padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border);
+    }
+    .cmd-list { max-height: 330px; overflow-y: auto; padding: 8px; }
+    .cmd-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 12px; border: none; background: transparent;
+      color: var(--text); font-family: var(--font-sans); font-size: 14px; text-align: left;
+      cursor: pointer; transition: background 0.15s ease;
+    }
+    .cmd-item:hover, .cmd-item.selected { background: rgba(41, 151, 255, 0.18); }
+    .cmd-item-sub { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+
+    /* Floating Toast */
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--text); color: var(--bg);
+      font-size: 13.5px; font-weight: 600; z-index: 2500;
+      opacity: 0; pointer-events: none; transition: all 0.28s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Footer */
+    .footer-card { max-width: 1120px; margin: 0 auto 64px; padding: 0 24px; }
     .cta-panel {
-      border-radius: 32px;
-      padding: 56px 36px;
-      text-align: center;
+      border-radius: 32px; padding: 56px 36px; text-align: center;
       background: radial-gradient(circle at 50% 0%, rgba(41, 151, 255, 0.22), transparent 65%), var(--surface);
       border: 1px solid var(--border);
     }
-    .cta-panel h2 {
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      margin-bottom: 12px;
-    }
-    .cta-panel p {
-      max-width: 560px;
-      margin: 0 auto 28px;
-      font-size: 16.5px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-    .footer-meta {
-      margin-top: 26px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
+    .cta-panel h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -0.035em; margin-bottom: 12px; }
+    .cta-panel p { max-width: 560px; margin: 0 auto 28px; font-size: 16.5px; color: var(--text-secondary); line-height: 1.5; }
+    .footer-meta { margin-top: 26px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
 
     @media (max-width: 900px) {
-      .nav-links { display: none; }
+      .nav-links, .cmd-btn { display: none; }
       .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
-      .showcase-stage { grid-template-columns: 1fr; padding: 24px; }
+      .showcase-stage, .oss-grid, .now-grid { grid-template-columns: 1fr; }
+      .portrait-frame { width: 120px; height: 120px; }
       .hero-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -744,15 +508,17 @@
         <span>Gi Suen</span>
       </a>
       <nav class="nav-links">
+        <a href="#now">Now</a>
         <a href="#impact">Impact</a>
+        <a href="#opensource">Open Source</a>
         <a href="#systems">Systems</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
         <a href="#education">Education</a>
       </nav>
       <div class="nav-actions">
+        <button class="cmd-btn" id="cmdOpenBtn" aria-label="Open command palette">⌘K</button>
         <button class="theme-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">☀️</button>
-        <a class="pill-cta" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a class="pill-cta" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
     </div>
   </header>
@@ -763,24 +529,25 @@
     <div class="hero-aurora"></div>
     <div class="hero-content">
       <div class="avatar-ring gs-hero">
-        <img src="images/gichun.jpg" alt="Gi Suen" />
+        <img src="images/profile.jpg" alt="Gi Suen studio portrait" />
       </div>
       <div class="eyebrow-pill gs-hero">
-        <strong>Microsoft · Azure Kubernetes Service</strong> &nbsp;|&nbsp; Georgia Tech MSCS (AI)
+        <strong>Microsoft · Azure Kubernetes Service</strong> &nbsp;|&nbsp; Upstream Kubernetes &amp; containerd &nbsp;|&nbsp; Georgia Tech MSCS (AI)
       </div>
       <h1 class="gs-hero">
         Gi Suen.<br />
         <span class="hero-gradient-word">Resilient cloud scale.</span>
       </h1>
       <p class="hero-sub gs-hero">
-        Software Engineer building distributed Kubernetes control planes, cluster disaster recovery, and automated production safeguards across 100,000+ clusters and 54+ global regions.
+        Software Engineer building distributed Kubernetes control planes, cluster disaster recovery, and upstream container live migration across 100,000+ clusters and 54+ global regions.
       </p>
       <div class="hero-cta-row gs-hero">
         <a class="btn-primary" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">
           Download Resume
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </a>
-        <a class="btn-glass" href="#systems">Explore Systems</a>
+        <a class="btn-glass" href="#opensource">Upstream PRs</a>
+        <button class="btn-glass" id="copyEmailHero">Copy Email</button>
         <a class="btn-glass" href="https://github.com/GiMoney" target="_blank" rel="noopener">GitHub</a>
         <a class="btn-glass" href="https://www.linkedin.com/in/GiSuen" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -795,12 +562,52 @@
           <div class="strip-lbl">Global Azure Regions</div>
         </div>
         <div class="strip-stat">
-          <div class="strip-val"><span class="counter" data-target="4" data-suffix="+ yrs">4+ yrs</span></div>
-          <div class="strip-lbl">Distributed Systems</div>
+          <div class="strip-val">5 Upstream</div>
+          <div class="strip-lbl">K8s · containerd · Azure CLI PRs</div>
         </div>
         <div class="strip-stat">
           <div class="strip-val">3.8 GPA</div>
           <div class="strip-lbl">Georgia Tech CS · MSCS AI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOW / ABOUT + INTERACTIVE TERMINAL -->
+  <section class="section" id="now" style="padding-top: 40px;">
+    <div class="section-eyebrow gs-reveal">Now &amp; developer profile</div>
+    <h2 class="section-title gs-reveal">What I'm building right now.</h2>
+
+    <div class="bento-grid">
+      <div class="bento-card span-7 gs-card">
+        <div class="now-grid">
+          <div class="portrait-frame">
+            <img src="images/portrait-casual.jpg" alt="Gi Suen portrait" />
+          </div>
+          <div>
+            <div class="bento-tag"><span class="dot green"></span>Atlanta, GA · Active Focus</div>
+            <div class="bento-title">Control planes, containerd &amp; AI infra</div>
+            <p class="bento-copy" style="margin-bottom: 10px;">
+              At <strong>Microsoft (AKS)</strong>, I build Kubernetes cluster disaster recovery, node-lifecycle safeguards, and automated CI quality gates that protect hundreds of thousands of production clusters.
+            </p>
+            <p class="bento-copy">
+              In open source, I contribute upstream to <strong>Kubernetes (KEP-5823)</strong> and <strong>containerd</strong> on CRIU checkpoint/restore and stateful pod live migration — while pursuing my <strong>M.S. in Computer Science (AI)</strong> at Georgia Tech.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card terminal-card span-5 gs-card">
+        <div class="term-bar">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <div class="term-title">gi@aks-control-plane ~ %</div>
+        </div>
+        <div class="term-body" id="termBody"></div>
+        <div class="term-actions">
+          <button class="term-chip active" data-cmd="whoami">whoami</button>
+          <button class="term-chip" data-cmd="oss">gh prs</button>
+          <button class="term-chip" data-cmd="scale">kubectl stats</button>
+          <button class="term-chip" data-cmd="contact">contact</button>
         </div>
       </div>
     </div>
@@ -811,7 +618,7 @@
     <div class="section-eyebrow gs-reveal">Impact by the numbers</div>
     <h2 class="section-title gs-reveal">Engineered for reliability<br />at planetary scale.</h2>
     <p class="section-desc gs-reveal">
-      Every number below comes from real production systems, automated CI gates, and live cloud rollouts shipped across Azure Kubernetes Service, Meta, and American Express.
+      Production metrics from distributed control planes, automated CI gates, and cloud launches shipped across Microsoft AKS, Meta, and American Express.
     </p>
 
     <div class="bento-grid">
@@ -819,7 +626,7 @@
         <div class="bento-tag"><span class="dot"></span>Global Fleet Scale</div>
         <div class="bento-num blue"><span class="counter" data-target="100000" data-suffix="+">100,000+</span></div>
         <div class="bento-title">Clusters across 54+ regions</div>
-        <p class="bento-copy">Re-architected multi-region background automation removing redundant operational actions, and built a SQL retention microservice that eliminated <strong>250,000+ orphaned records</strong>.</p>
+        <p class="bento-copy">Re-architected multi-region background automation removing redundant operational actions, and built a SQL retention microservice eliminating <strong>250,000+ orphaned records</strong>.</p>
       </div>
 
       <div class="bento-card span-7 gs-card">
@@ -862,7 +669,7 @@
       <div class="bento-card span-4 gs-card">
         <div class="bento-tag"><span class="dot green"></span>Code Reliability</div>
         <div class="bento-title">Unit Test Coverage Lift</div>
-        <p class="bento-copy">Transformed legacy service reliability while building a Go CLI that automated API-server code generation.</p>
+        <p class="bento-copy">Raised service reliability while building a Go CLI that automated API-server code generation.</p>
         <div class="coverage-bars">
           <div class="bar-row">
             <span class="bar-lbl">Before</span>
@@ -879,12 +686,95 @@
     </div>
   </section>
 
+  <!-- UPSTREAM OPEN SOURCE & PUBLIC CODE -->
+  <section class="section" id="opensource">
+    <div class="section-eyebrow gs-reveal">Open source &amp; public code</div>
+    <h2 class="section-title gs-reveal">Upstream Kubernetes,<br />containerd &amp; Azure CLI.</h2>
+    <p class="section-desc gs-reveal">
+      Real, public pull requests and research repositories you can inspect directly on GitHub.
+    </p>
+
+    <div class="oss-grid">
+      <a class="oss-card gs-card" href="https://github.com/Azure/azure-cli-extensions/pull/9960" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">Azure/azure-cli-extensions #9960</span>
+            <span class="pr-badge merged">Merged</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">AKS Node Disruption Policy CLI (ndp create)</div>
+          <p class="oss-desc" style="margin-top:6px;">Implemented customer-facing Azure CLI support for creating and managing Kubernetes Node Disruption Policies for Public Preview.</p>
+        </div>
+        <div class="oss-foot"><span>Python · Azure CLI · AKS</span><span>View PR →</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/kubernetes/enhancements/pull/6541" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">kubernetes/enhancements #6541</span>
+            <span class="pr-badge open">Open</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">KEP-5823: CRIU netfilter helpers &amp; bounded restore staging</div>
+          <p class="oss-desc" style="margin-top:6px;">Upstream Kubernetes Enhancement Proposal contribution documenting safe CRIU network handling and bounded checkpoint restore staging for pod live migration.</p>
+        </div>
+        <div class="oss-foot"><span>Kubernetes KEP · CRIU</span><span>View PR →</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/containerd/containerd/pull/14690" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">containerd/containerd #14690</span>
+            <span class="pr-badge open">Open</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">cri: close CRIU checkpoint files per entry &amp; validate archive paths</div>
+          <p class="oss-desc" style="margin-top:6px;">Hardens containerd CRI checkpoint restore against file-descriptor leaks and unsafe archive extraction paths during CRIU container restore.</p>
+        </div>
+        <div class="oss-foot"><span>Go · containerd · Security</span><span>View PR →</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/containerd/containerd/pull/14689" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">containerd/containerd #14689</span>
+            <span class="pr-badge open">Open</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">runc-v2: keep CRIU dump.log in caller-owned work directory</div>
+          <p class="oss-desc" style="margin-top:6px;">Fixes containerd runc-v2 shim CRIU checkpointing so diagnostic dump logs stay isolated inside the caller-owned working directory.</p>
+        </div>
+        <div class="oss-foot"><span>Go · runc-v2 · Linux Runtime</span><span>View PR →</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/GiMoney/CS4675-DistributedDataPoisoning" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">GiMoney/CS4675-DistributedDataPoisoning</span>
+            <span class="pr-badge research">ML Research</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Data Poisoning in Distributed Learning Systems</div>
+          <p class="oss-desc" style="margin-top:6px;">Evaluated label-flipping and backdoor attacks across MNIST &amp; CIFAR-10 distributed learning models with defense algorithms and interactive Plotly accuracy graphs.</p>
+        </div>
+        <div class="oss-foot"><span>Python · React · Plotly · Georgia Tech</span><span>View Repo →</span></div>
+      </a>
+
+      <a class="oss-card gs-card" href="https://github.com/GiMoney/CaptioningOnGlass-Notify" target="_blank" rel="noopener">
+        <div>
+          <div class="oss-top">
+            <span class="oss-repo">GiMoney/CaptioningOnGlass-Notify</span>
+            <span class="pr-badge research">HCI Research</span>
+          </div>
+          <div class="oss-title" style="margin-top:8px;">Captioning on Glass — Assistive Bluetooth Alerting</div>
+          <p class="oss-desc" style="margin-top:6px;">Kotlin Android-to-Google Glass Bluetooth alerting system (20 text/image alerts) supporting Georgia Tech hazard-alert research (cog.gatech.edu) with 16 participants.</p>
+        </div>
+        <div class="oss-foot"><span>Kotlin · Android · Bluetooth</span><span>View Repo →</span></div>
+      </a>
+    </div>
+  </section>
+
   <!-- INTERACTIVE SYSTEMS DEEP DIVE -->
   <section class="section" id="systems">
     <div class="section-eyebrow gs-reveal">Featured architecture</div>
     <h2 class="section-title gs-reveal">Interactive systems deep dive.</h2>
     <p class="section-desc gs-reveal">
-      Select a system below to inspect the architecture, reliability trade-offs, and verified production metrics.
+      Select a system below to inspect the architecture, trade-offs, and interactive policy simulation.
     </p>
 
     <div class="tabs-bar gs-reveal" role="tablist">
@@ -895,9 +785,7 @@
       <button class="tab-btn" data-tab="automation" role="tab" aria-selected="false">100K+ Cluster Automation</button>
     </div>
 
-    <div class="showcase-stage gs-reveal" id="showcaseStage">
-      <!-- Populated dynamically by JS -->
-    </div>
+    <div class="showcase-stage gs-reveal" id="showcaseStage"></div>
   </section>
 
   <!-- EXPERIENCE -->
@@ -905,7 +793,7 @@
     <div class="section-eyebrow gs-reveal">Career trajectory</div>
     <h2 class="section-title gs-reveal">Work experience.</h2>
     <p class="section-desc gs-reveal">
-      Four years shipping distributed cloud infrastructure at Microsoft, preceded by engineering internships at Meta, American Express, and 3M.
+      Four years building distributed cloud infrastructure at Microsoft, preceded by internships at Meta, American Express, and 3M.
     </p>
 
     <div class="timeline">
@@ -944,7 +832,7 @@
         </div>
         <div class="exp-role">Software Engineer Intern</div>
         <ul class="exp-list">
-          <li><strong>Credit Decisioning ML:</strong> Cleansed <strong>1M+ records</strong> and trained an ML model predicting application outcomes (Approve/Deny/Pending) and compliance risks across workflows processing <strong>50,000+ daily applications</strong>; won <strong>2nd place</strong> in Amex PI Hackathon.</li>
+          <li><strong>Credit Decisioning ML:</strong> Cleansed <strong>1M+ records</strong> and trained an ML model predicting application outcomes (Approve/Deny/Pending) and compliance impediments across workflows processing <strong>50,000+ daily applications</strong>; won <strong>2nd place</strong> in Amex PI Hackathon.</li>
         </ul>
       </article>
 
@@ -955,7 +843,7 @@
         </div>
         <div class="exp-role">Software &amp; Cloud Engineer Intern</div>
         <ul class="exp-list">
-          <li><strong>Hospital Telemetry Platform:</strong> Built Angular reporting dashboards with Amazon Web Services (AWS) Aurora, EC2 ETL, and a Liquibase OLAP star schema serving <strong>500+ hospitals</strong>; served as Scrum Master for a 4-intern team.</li>
+          <li><strong>HIPAA Hospital Telemetry Platform:</strong> Integrated Angular frontend reporting for <strong>500+ hospitals</strong>, extracting MySQL metrics into Amazon Web Services (AWS) Aurora via EC2 ETL and a Liquibase OLAP star schema; served as Scrum Master for a 4-intern team.</li>
         </ul>
       </article>
     </div>
@@ -977,12 +865,14 @@
       <span class="skill-badge" data-cat="lang">Go (Golang)</span>
       <span class="skill-badge" data-cat="lang">Python</span>
       <span class="skill-badge" data-cat="lang">Java</span>
+      <span class="skill-badge" data-cat="lang">Kotlin</span>
       <span class="skill-badge" data-cat="lang">SQL</span>
       <span class="skill-badge" data-cat="lang">JavaScript</span>
       <span class="skill-badge" data-cat="lang">Hack</span>
       <span class="skill-badge" data-cat="cloud">Microsoft Azure</span>
       <span class="skill-badge" data-cat="cloud">Azure Kubernetes Service (AKS)</span>
       <span class="skill-badge" data-cat="cloud">Kubernetes</span>
+      <span class="skill-badge" data-cat="cloud">containerd &amp; runc</span>
       <span class="skill-badge" data-cat="cloud">Amazon Web Services (AWS)</span>
       <span class="skill-badge" data-cat="cloud">Docker</span>
       <span class="skill-badge" data-cat="cloud">Linux / CRIU</span>
@@ -996,14 +886,13 @@
       <span class="skill-badge" data-cat="systems">Kusto (KQL)</span>
       <span class="skill-badge" data-cat="systems">Grafana</span>
       <span class="skill-badge" data-cat="systems">Presto &amp; Hadoop</span>
-      <span class="skill-badge" data-cat="systems">Liquibase</span>
     </div>
   </section>
 
-  <!-- EDUCATION, STARTUP & RESEARCH -->
+  <!-- EDUCATION & VENTURES -->
   <section class="section" id="education">
     <div class="section-eyebrow gs-reveal">Education &amp; ventures</div>
-    <h2 class="section-title gs-reveal">Georgia Tech, startup &amp; research.</h2>
+    <h2 class="section-title gs-reveal">Georgia Tech &amp; startup roots.</h2>
 
     <div class="bento-grid">
       <div class="bento-card span-6 gs-card">
@@ -1014,27 +903,19 @@
           <span style="color: var(--text-muted);">Expected Spring 2027 · Atlanta, GA</span>
         </p>
         <p class="bento-copy">
-          <strong>B.S. in Computer Science</strong> — <strong>3.8 / 4.0 Major GPA</strong> · Highest Honors<br />
+          <strong>B.S. in Computer Science</strong> — People &amp; Info-Networks · <strong>3.8 / 4.0 Major GPA</strong> · Highest Honors<br />
           <span style="color: var(--text-muted);">Aug 2019 – May 2022 · Student Government Transfer Representative</span>
         </p>
       </div>
 
       <div class="bento-card span-6 gs-card">
-        <div class="bento-tag"><span class="dot purple"></span>Startup Venture</div>
-        <div class="bento-title">Distract.bl — Co-Founder &amp; CTO</div>
+        <div class="bento-tag"><span class="dot purple"></span>Startup Venture · Aug 2020 – Jul 2021</div>
+        <div class="bento-title">Distracti.bl — Co-Founder &amp; CTO</div>
         <p class="bento-copy" style="margin-bottom: 10px;">
-          Co-founded an AI attention-management startup with full calendar synchronization across Google Calendar, Outlook, and iCal.
+          Co-founded an AI attention-management startup — <em>"a force field for your focus time"</em> — integrating Google Calendar, Outlook, and iCal.
         </p>
         <p class="bento-copy">
           Raised <strong>$15,000+</strong> in funding and resources, earned <strong>Georgia Tech CREATE-X</strong> sponsorship, and reached the <strong>InVenture Prize semifinals</strong>.
-        </p>
-      </div>
-
-      <div class="bento-card span-12 gs-card">
-        <div class="bento-tag"><span class="dot green"></span>Undergraduate Research · Georgia Tech</div>
-        <div class="bento-title">Google Glass Assistive Captioning &amp; Hazard-Alert System</div>
-        <p class="bento-copy">
-          Built an Android-to-Google Glass Bluetooth notification system delivering <strong>20 real-time text and image alerts</strong>, supporting human-computer interaction hazard-alert studies with <strong>16 participants with hearing loss</strong>.
         </p>
       </div>
     </div>
@@ -1045,22 +926,55 @@
     <div class="cta-panel gs-reveal">
       <h2>Let's build something resilient.</h2>
       <p>
-        Always open to conversations about distributed systems, Kubernetes &amp; cloud infrastructure, and AI workload platforms.
+        Always open to conversations about distributed systems, Kubernetes &amp; container runtimes, and AI workload infrastructure.
       </p>
       <div class="hero-cta-row" style="margin-bottom: 0;">
-        <a class="btn-primary" href="mailto:gsuen961@gmail.com">gsuen961@gmail.com</a>
+        <button class="btn-primary" id="copyEmailFooter">gsuen961@gmail.com</button>
         <a class="btn-glass" href="Gi_Suen_Resume_Dec_2026.pdf" target="_blank" rel="noopener">Download Resume PDF</a>
         <a class="btn-glass" href="https://www.linkedin.com/in/GiSuen" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn-glass" href="https://github.com/GiMoney" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="footer-meta">
-      © 2026 Gi Suen · Atlanta, GA · Built with GSAP, ScrollTrigger &amp; Lenis
+      © 2026 Gi Suen · Atlanta, GA · Press ⌘K anywhere to jump or copy contact info
     </div>
   </footer>
 
+  <!-- SPOTLIGHT COMMAND PALETTE (⌘K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick command menu">
+    <div class="cmd-modal">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--text-muted);font-size:15px;">⌘</span>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="Type a command or jump to a section..." autocomplete="off" />
+        <span class="cmd-kbd">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied gsuen961@gmail.com</div>
+
   <script>
-    // ---------- Theme toggle ----------
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function copyEmail() {
+      const email = 'gsuen961@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast('Copied gsuen961@gmail.com')).catch(() => showToast(email));
+      } else {
+        showToast(email);
+      }
+    }
+    document.getElementById('copyEmailHero').addEventListener('click', copyEmail);
+    document.getElementById('copyEmailFooter').addEventListener('click', copyEmail);
+
     const themeBtn = document.getElementById('themeToggle');
     const htmlEl = document.documentElement;
     function applyTheme(t) {
@@ -1076,7 +990,6 @@
       applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    // ---------- Bento mouse-tracking spotlight ----------
     document.querySelectorAll('.bento-card').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
@@ -1085,79 +998,129 @@
       });
     });
 
-    // ---------- Ambient Distributed Cluster Topology Canvas ----------
+    const TERM_OUTPUTS = {
+      whoami: `<span class="term-prompt">$</span> <span class="term-cmd">whoami --verbose</span>\nGi Suen · Software Engineer @ Microsoft (AKS)\nLocation : Atlanta, GA\nEducation: Georgia Tech MSCS (AI, '27) · BSCS (3.8 GPA)\nFocus    : Kubernetes control planes, CRIU live migration, Go`,
+      oss: `<span class="term-prompt">$</span> <span class="term-cmd">gh search prs --author GiMoney</span>\n<span style="color:#d896ff;">MERGED</span>  Azure/azure-cli-extensions#9960  AKS Node Disruption Policy CLI\n<span style="color:#30d158;">OPEN  </span>  kubernetes/enhancements#6541     KEP-5823 CRIU restore staging\n<span style="color:#30d158;">OPEN  </span>  containerd/containerd#14690      CRI checkpoint archive validation\n<span style="color:#30d158;">OPEN  </span>  containerd/containerd#14689      runc-v2 CRIU dump.log isolation`,
+      scale: `<span class="term-prompt">$</span> <span class="term-cmd">kubectl get impact --all-regions</span>\nFLEET_SCALE     100,000+ clusters across 54+ regions\nCI_E2E_PASS     98.2% (108/110 across 54 CI builds)\nQUALITY_GATES   177 SQL SPs · 18 safety routes · 21 regions\nLIVE_MIGRATION  ~7s KEP-5823 · 127.5 MiB CRIU RAM intact`,
+      contact: `<span class="term-prompt">$</span> <span class="term-cmd">cat contact.json</span>\n{\n  "email":    "gsuen961@gmail.com",\n  "github":   "github.com/GiMoney",\n  "linkedin": "linkedin.com/in/GiSuen",\n  "resume":   "www.gisuen.com/Gi_Suen_Resume_Dec_2026.pdf"\n}`
+    };
+    const termBody = document.getElementById('termBody');
+    function setTerm(cmd) {
+      termBody.innerHTML = TERM_OUTPUTS[cmd] || TERM_OUTPUTS.whoami;
+      document.querySelectorAll('.term-chip').forEach(c => c.classList.toggle('active', c.dataset.cmd === cmd));
+    }
+    document.querySelectorAll('.term-chip').forEach(c => c.addEventListener('click', () => setTerm(c.dataset.cmd)));
+    setTerm('whoami');
+
+    const COMMANDS = [
+      { label: 'Download Resume (PDF)', sub: 'Dec 2026 · 1-page ATS', run: () => window.open('Gi_Suen_Resume_Dec_2026.pdf', '_blank') },
+      { label: 'Copy Email Address', sub: 'gsuen961@gmail.com', run: copyEmail },
+      { label: 'Jump to Upstream Open Source PRs', sub: 'K8s · containerd · Azure CLI', run: () => jumpTo('#opensource') },
+      { label: 'Jump to Interactive Systems Deep Dive', sub: 'Architecture & NDP Simulator', run: () => jumpTo('#systems') },
+      { label: 'Jump to Impact Metrics', sub: '100K+ clusters · 98.2% CI', run: () => jumpTo('#impact') },
+      { label: 'Jump to Work Experience', sub: 'Microsoft · Meta · Amex · 3M', run: () => jumpTo('#experience') },
+      { label: 'Open GitHub Profile', sub: 'github.com/GiMoney', run: () => window.open('https://github.com/GiMoney', '_blank') },
+      { label: 'Open LinkedIn Profile', sub: 'linkedin.com/in/GiSuen', run: () => window.open('https://www.linkedin.com/in/GiSuen', '_blank') },
+      { label: 'Toggle Dark / Light Theme', sub: 'Switch appearance', run: () => themeBtn.click() }
+    ];
+    let lenisInstance = null;
+    function jumpTo(sel) {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      if (lenisInstance) lenisInstance.scrollTo(el, { offset: -56 });
+      else el.scrollIntoView({ behavior: 'smooth' });
+    }
+    const cmdBackdrop = document.getElementById('cmdBackdrop');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdList = document.getElementById('cmdList');
+    let filteredCmds = COMMANDS.slice();
+    let selIdx = 0;
+
+    function renderCmds() {
+      const q = cmdInput.value.trim().toLowerCase();
+      filteredCmds = COMMANDS.filter(c => (c.label + ' ' + c.sub).toLowerCase().includes(q));
+      selIdx = Math.min(selIdx, Math.max(0, filteredCmds.length - 1));
+      cmdList.innerHTML = filteredCmds.map((c, i) => `
+        <button class="cmd-item ${i === selIdx ? 'selected' : ''}" data-i="${i}">
+          <span>${c.label}</span>
+          <span class="cmd-item-sub">${c.sub}</span>
+        </button>
+      `).join('') || '<div style="padding:14px;color:var(--text-muted);font-size:13px;">No matching commands</div>';
+      cmdList.querySelectorAll('.cmd-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = filteredCmds[Number(btn.dataset.i)];
+          closeCmd();
+          if (item) item.run();
+        });
+      });
+    }
+    function openCmd() {
+      cmdBackdrop.classList.add('open');
+      cmdInput.value = '';
+      selIdx = 0;
+      renderCmds();
+      setTimeout(() => cmdInput.focus(), 20);
+    }
+    function closeCmd() { cmdBackdrop.classList.remove('open'); }
+    document.getElementById('cmdOpenBtn').addEventListener('click', openCmd);
+    cmdBackdrop.addEventListener('click', e => { if (e.target === cmdBackdrop) closeCmd(); });
+    cmdInput.addEventListener('input', () => { selIdx = 0; renderCmds(); });
+    window.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        cmdBackdrop.classList.contains('open') ? closeCmd() : openCmd();
+      } else if (cmdBackdrop.classList.contains('open')) {
+        if (e.key === 'Escape') closeCmd();
+        else if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = Math.min(selIdx + 1, filteredCmds.length - 1); renderCmds(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = Math.max(selIdx - 1, 0); renderCmds(); }
+        else if (e.key === 'Enter' && filteredCmds[selIdx]) { e.preventDefault(); const item = filteredCmds[selIdx]; closeCmd(); item.run(); }
+      }
+    });
+
     (function initCanvas() {
       const canvas = document.getElementById('cluster-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const nodes = [];
-      const mouse = { x: -999, y: -999 };
-      const COUNT = 44;
-
+      const nodes = [], mouse = { x: -999, y: -999 };
       function resize() {
-        w = canvas.clientWidth;
-        h = canvas.clientHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       resize();
       window.addEventListener('resize', resize);
       window.addEventListener('pointermove', e => {
         const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
+        mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
       });
-
-      for (let i = 0; i < COUNT; i++) {
-        nodes.push({
-          x: Math.random() * (w || 1200),
-          y: Math.random() * (h || 800),
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: 1.6 + Math.random() * 1.8,
-          hub: i % 8 === 0
-        });
+      for (let i = 0; i < 42; i++) {
+        nodes.push({ x: Math.random() * (w || 1200), y: Math.random() * (h || 800), vx: (Math.random() - 0.5) * 0.34, vy: (Math.random() - 0.5) * 0.34, r: 1.6 + Math.random() * 1.7, hub: i % 8 === 0 });
       }
-
       function tick() {
         ctx.clearRect(0, 0, w, h);
         const dark = htmlEl.getAttribute('data-theme') !== 'light';
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
+        for (const n of nodes) {
           n.x += n.vx; n.y += n.vy;
           if (n.x < 0 || n.x > w) n.vx *= -1;
           if (n.y < 0 || n.y > h) n.vy *= -1;
         }
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
-            const dx = nodes[i].x - nodes[j].x;
-            const dy = nodes[i].y - nodes[j].y;
-            const dist = Math.hypot(dx, dy);
+            const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
             if (dist < 155) {
-              const alpha = (1 - dist / 155) * (dark ? 0.24 : 0.16);
-              ctx.strokeStyle = `rgba(41, 151, 255, ${alpha.toFixed(3)})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(nodes[i].x, nodes[i].y);
-              ctx.lineTo(nodes[j].x, nodes[j].y);
-              ctx.stroke();
+              ctx.strokeStyle = `rgba(41, 151, 255, ${((1 - dist / 155) * (dark ? 0.24 : 0.16)).toFixed(3)})`;
+              ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
             }
           }
           const md = Math.hypot(nodes[i].x - mouse.x, nodes[i].y - mouse.y);
           if (md < 180) {
             ctx.strokeStyle = `rgba(191, 90, 242, ${((1 - md / 180) * 0.38).toFixed(3)})`;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
+            ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
           }
         }
         for (const n of nodes) {
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.hub ? 3.2 : n.r, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.hub ? 3.2 : n.r, 0, Math.PI * 2);
           ctx.fillStyle = n.hub ? '#30d158' : (dark ? 'rgba(147, 197, 253, 0.78)' : 'rgba(0, 113, 227, 0.6)');
           ctx.fill();
         }
@@ -1166,12 +1129,11 @@
       tick();
     })();
 
-    // ---------- Interactive Systems Deep-Dive Tabs ----------
     const SYSTEMS = {
       recovery: {
         badge: 'Disaster Recovery · AKS',
         title: 'Cluster Recovery After Accidental Deletion',
-        desc: 'Deleting a managed Kubernetes cluster normally destroys critical control-plane records permanently. I engineered an end-to-end recovery stack that captures encrypted cluster snapshots at delete time, reconstructs clusters from durable blob storage, and resolves cross-service managed-identity restoration bugs with Azure Resource Manager.',
+        desc: 'Deleting a managed Kubernetes cluster normally destroys control-plane records permanently. I engineered an end-to-end recovery stack that captures encrypted cluster snapshots at delete time, reconstructs clusters from durable blob storage, and resolves cross-service managed-identity restoration bugs with Azure Resource Manager.',
         metrics: [
           { val: 'Preview', lbl: 'Public Preview Rollout' },
           { val: '98.2%', lbl: 'CI E2E Pass (54 builds)' },
@@ -1187,13 +1149,13 @@
       disruption: {
         badge: 'Public Preview · Kubernetes APIs',
         title: 'Preventing Unplanned Node Restarts',
-        desc: 'Co-designed and launched Node Disruption Policy to Public Preview so cluster operators can block API mutations that would silently trigger VM reimages outside approved maintenance windows. Closed a reconciler bypass edge case and added 13 boundary regression tests.',
+        desc: 'Co-designed and launched Node Disruption Policy to Public Preview so cluster operators can block API mutations that would silently trigger VM reimages outside approved maintenance windows. Closed a reconciler bypass edge case, added 13 boundary regression tests, and shipped the Azure CLI extension (#9960).',
         metrics: [
           { val: 'Preview', lbl: 'Publicly Launched' },
           { val: '152/wk', lbl: 'Risky Updates Guarded' },
           { val: '13 Tests', lbl: 'Boundary Regressions' }
         ],
-        tags: ['Kubernetes API', 'Maintenance Windows', 'Reconciler Safety', 'Go'],
+        tags: ['Kubernetes API', 'Maintenance Windows', 'Reconciler Safety', 'Azure CLI'],
         interactiveNdp: true
       },
       safety: {
@@ -1215,16 +1177,16 @@
       migration: {
         badge: 'Next-Gen AI Workloads · Upstream K8s',
         title: 'Stateful Pod Live Migration',
-        desc: 'Long-running AI and stateful workloads lose hours of progress when nodes reboot for OS upgrades. I prototyped cross-node live container migration across upstream Kubernetes (KEP-5823), Kata Containers, and plain Linux CRIU — preserving live process memory and mapping networking/storage gaps.',
+        desc: 'Long-running AI and stateful workloads lose hours of progress when nodes reboot for OS upgrades. I prototyped cross-node live container migration across upstream Kubernetes (KEP-5823), containerd/runc-v2, Kata Containers, and Linux CRIU — preserving live process memory and contributing fixes upstream.',
         metrics: [
           { val: '~7 sec', lbl: 'KEP-5823 Migration' },
           { val: '127.5 MiB', lbl: 'Live RAM Preserved' },
-          { val: '5 / 6', lbl: 'Linux CRIU Transfers' }
+          { val: '3 PRs', lbl: 'K8s & containerd Upstream' }
         ],
-        tags: ['Kubernetes KEP-5823', 'Linux CRIU', 'Kata Containers', 'CRI', 'AI Workloads'],
+        tags: ['Kubernetes KEP-5823', 'containerd', 'Linux CRIU', 'Kata Containers', 'AI Workloads'],
         diagram: `
-          <div class="flow-step"><div class="flow-icon">01</div><div><div class="flow-title">Checkpoint Live Process State</div><div class="flow-sub">Freezes running container memory (127.5 MiB verified nonzero pages) via CRIU / CRI</div></div></div>
-          <div class="flow-step"><div class="flow-icon purple">02</div><div><div class="flow-title">Cross-Node Transfer During Upgrade</div><div class="flow-sub">Moves checkpoint artifacts to target node while validating continuity &amp; single-instance safety</div></div></div>
+          <div class="flow-step"><div class="flow-icon">01</div><div><div class="flow-title">Checkpoint Live Process State</div><div class="flow-sub">Freezes running container memory (127.5 MiB verified nonzero pages) via CRIU / containerd</div></div></div>
+          <div class="flow-step"><div class="flow-icon purple">02</div><div><div class="flow-title">Bounded Staging &amp; Cross-Node Transfer</div><div class="flow-sub">Validates archive paths &amp; stages checkpoints cleanly across nodes (upstream containerd #14690)</div></div></div>
           <div class="flow-step"><div class="flow-icon green">03</div><div><div class="flow-title">Warm Resume vs. Cold Restart</div><div class="flow-sub">Resumes in-memory execution (~7s upstream KEP-5823) instead of losing AI training/session state</div></div></div>
         `
       },
@@ -1247,7 +1209,6 @@
     };
 
     let ndpState = { inWindow: false, triggersReimage: true };
-
     function renderNdpSim() {
       const blocked = ndpState.triggersReimage && !ndpState.inWindow;
       return `
@@ -1262,9 +1223,7 @@
             <div style="margin-top:6px;opacity:0.9;">
               ${blocked
                 ? 'Code: OperationBlockedByNodeDisruptionPolicy<br/>Reason: Reimage requested outside approved maintenance window. Returns next-open window + remediation guidance.'
-                : (ndpState.triggersReimage
-                    ? 'Reason: Active maintenance window open — node reimage permitted safely.'
-                    : 'Reason: Operation does not cause node disruption — allowed immediately.')}
+                : (ndpState.triggersReimage ? 'Reason: Active maintenance window open — node reimage permitted safely.' : 'Reason: Operation does not cause node disruption — allowed immediately.')}
             </div>
           </div>
           <div style="font-size:11.5px;color:var(--text-muted);">Click either button above to simulate real-time Kubernetes admission/policy enforcement.</div>
@@ -1275,57 +1234,33 @@
     const stage = document.getElementById('showcaseStage');
     function renderTab(key) {
       const s = SYSTEMS[key];
-      const metricsHtml = s.metrics.map(m =>
-        `<div class="stage-metric"><div class="stage-metric-val">${m.val}</div><div class="stage-metric-lbl">${m.lbl}</div></div>`
-      ).join('');
-      const tagsHtml = s.tags.map(t => `<span class="chip">${t}</span>`).join('');
       stage.innerHTML = `
         <div>
           <div class="stage-badge">${s.badge}</div>
           <h3 class="stage-title">${s.title}</h3>
           <p class="stage-desc">${s.desc}</p>
-          <div class="stage-metrics">${metricsHtml}</div>
-          <div class="stage-tags">${tagsHtml}</div>
+          <div class="stage-metrics">${s.metrics.map(m => `<div class="stage-metric"><div class="stage-metric-val">${m.val}</div><div class="stage-metric-lbl">${m.lbl}</div></div>`).join('')}</div>
+          <div class="stage-tags">${s.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>
         </div>
-        <div class="diagram-panel" id="diagramPanel">
-          ${s.interactiveNdp ? renderNdpSim() : s.diagram}
-        </div>
+        <div class="diagram-panel" id="diagramPanel">${s.interactiveNdp ? renderNdpSim() : s.diagram}</div>
       `;
       if (s.interactiveNdp) bindNdpButtons();
-      if (window.gsap) {
-        gsap.fromTo(stage.children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: 'power3.out' });
-      }
+      if (window.gsap) gsap.fromTo(stage.children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: 'power3.out' });
     }
-
     function bindNdpButtons() {
-      const rBtn = document.getElementById('simReimageBtn');
-      const wBtn = document.getElementById('simWindowBtn');
-      if (rBtn) rBtn.onclick = () => {
-        ndpState.triggersReimage = !ndpState.triggersReimage;
-        document.getElementById('diagramPanel').innerHTML = renderNdpSim();
-        bindNdpButtons();
-      };
-      if (wBtn) wBtn.onclick = () => {
-        ndpState.inWindow = !ndpState.inWindow;
-        document.getElementById('diagramPanel').innerHTML = renderNdpSim();
-        bindNdpButtons();
-      };
+      const rBtn = document.getElementById('simReimageBtn'), wBtn = document.getElementById('simWindowBtn');
+      if (rBtn) rBtn.onclick = () => { ndpState.triggersReimage = !ndpState.triggersReimage; document.getElementById('diagramPanel').innerHTML = renderNdpSim(); bindNdpButtons(); };
+      if (wBtn) wBtn.onclick = () => { ndpState.inWindow = !ndpState.inWindow; document.getElementById('diagramPanel').innerHTML = renderNdpSim(); bindNdpButtons(); };
     }
-
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
+        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
         renderTab(btn.dataset.tab);
       });
     });
     renderTab('recovery');
 
-    // ---------- Skill Filter ----------
     document.querySelectorAll('.filter-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
@@ -1333,129 +1268,69 @@
         const f = pill.dataset.filter;
         document.querySelectorAll('.skill-badge').forEach(badge => {
           badge.classList.remove('dim', 'hi');
-          if (f !== 'all') {
-            if (badge.dataset.cat === f) badge.classList.add('hi');
-            else badge.classList.add('dim');
-          }
+          if (f !== 'all') badge.classList.add(badge.dataset.cat === f ? 'hi' : 'dim');
         });
       });
     });
 
-    // ---------- Animated Counters, Ring & Bars + GSAP/ScrollTrigger + Lenis ----------
     function animateCounter(el) {
       if (el.dataset.done) return;
       el.dataset.done = '1';
-      const target = parseFloat(el.dataset.target);
-      const suffix = el.dataset.suffix || '';
-      const start = performance.now();
-      const dur = 1150;
+      const target = parseFloat(el.dataset.target), suffix = el.dataset.suffix || '', start = performance.now(), dur = 1100;
       function step(now) {
-        const p = Math.min((now - start) / dur, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const val = Math.round(target * eased);
+        const p = Math.min((now - start) / dur, 1), val = Math.round(target * (1 - Math.pow(1 - p, 3)));
         el.textContent = val.toLocaleString() + suffix;
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
     }
-
     function triggerCharts() {
       const ring = document.getElementById('ciRing');
-      if (ring && !ring.dataset.done) {
-        ring.dataset.done = '1';
-        const pct = parseFloat(ring.dataset.pct);
-        ring.style.strokeDashoffset = String(283 * (1 - pct / 100));
-      }
-      document.querySelectorAll('.bar-fill').forEach(bar => {
-        if (!bar.dataset.done) {
-          bar.dataset.done = '1';
-          bar.style.width = bar.dataset.width;
-        }
-      });
+      if (ring && !ring.dataset.done) { ring.dataset.done = '1'; ring.style.strokeDashoffset = String(283 * (1 - parseFloat(ring.dataset.pct) / 100)); }
+      document.querySelectorAll('.bar-fill').forEach(bar => { if (!bar.dataset.done) { bar.dataset.done = '1'; bar.style.width = bar.dataset.width; } });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      // Scroll progress hairline
       const prog = document.getElementById('scrollProgress');
-      const updateProg = () => {
+      window.addEventListener('scroll', () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         prog.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
-      };
-      window.addEventListener('scroll', updateProg, { passive: true });
+      }, { passive: true });
 
-      // Smooth inertial scrolling via Lenis (if CDN loaded)
       if (window.Lenis) {
-        const lenis = new Lenis({ duration: 1.05, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+        lenisInstance = new Lenis({ duration: 1.05, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
         if (window.gsap && window.ScrollTrigger) {
-          lenis.on('scroll', ScrollTrigger.update);
-          gsap.ticker.add(time => lenis.raf(time * 1000));
+          lenisInstance.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add(time => lenisInstance.raf(time * 1000));
           gsap.ticker.lagSmoothing(0);
         } else {
-          function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+          function raf(t) { lenisInstance.raf(t); requestAnimationFrame(raf); }
           requestAnimationFrame(raf);
         }
-        // Smooth anchor scrolling
         document.querySelectorAll('a[href^="#"]').forEach(a => {
           a.addEventListener('click', e => {
             const target = document.querySelector(a.getAttribute('href'));
-            if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -56 }); }
+            if (target) { e.preventDefault(); lenisInstance.scrollTo(target, { offset: -56 }); }
           });
         });
       }
 
-      // GSAP + ScrollTrigger Apple-style choreography
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
-
-        gsap.from('.gs-hero', {
-          opacity: 0,
-          y: 26,
-          duration: 0.9,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform'
-        });
-
-        gsap.to('.hero-aurora', {
-          yPercent: 25,
-          ease: 'none',
-          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-        });
-
+        gsap.from('.gs-hero', { opacity: 0, y: 24, duration: 0.85, stagger: 0.09, ease: 'power3.out', clearProps: 'transform' });
+        gsap.to('.hero-aurora', { yPercent: 24, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
         document.querySelectorAll('.gs-reveal').forEach(el => {
-          gsap.from(el, {
-            opacity: 0,
-            y: 28,
-            duration: 0.75,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-          });
+          gsap.from(el, { opacity: 0, y: 24, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
         });
-
         document.querySelectorAll('.gs-card').forEach((card, i) => {
-          gsap.from(card, {
-            opacity: 0,
-            y: 30,
-            scale: 0.98,
-            duration: 0.7,
-            delay: (i % 3) * 0.06,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: card, start: 'top 90%', once: true }
-          });
+          gsap.from(card, { opacity: 0, y: 26, scale: 0.985, duration: 0.65, delay: (i % 3) * 0.05, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 90%', once: true } });
         });
-
         ScrollTrigger.create({
-          trigger: '#impact',
-          start: 'top 80%',
-          once: true,
-          onEnter: () => {
-            document.querySelectorAll('#impact .counter').forEach(animateCounter);
-            triggerCharts();
-          }
+          trigger: '#impact', start: 'top 80%', once: true,
+          onEnter: () => { document.querySelectorAll('#impact .counter').forEach(animateCounter); triggerCharts(); }
         });
         document.querySelectorAll('.hero .counter').forEach(animateCounter);
       } else {
-        // Fallback if offline / CDN blocked
         document.querySelectorAll('.counter').forEach(animateCounter);
         triggerCharts();
       }
