@@ -76,6 +76,10 @@
     a:hover { text-decoration: underline; }
     img { display: block; max-width: 100%; }
 
+    p, li, .pr-desc, .mini-proj-desc, .photo-note, .system-desc, .section-intro {
+      text-wrap: pretty;
+    }
+
     .container {
       max-width: 1060px;
       margin: 0 auto;
@@ -188,7 +192,7 @@
       font-size: 18px;
       line-height: 1.6;
       color: var(--text-secondary);
-      max-width: 58ch;
+      max-width: 540px;
       margin-bottom: 26px;
     }
     .hero-actions {
@@ -304,7 +308,7 @@
       color: var(--text);
     }
     .section-intro {
-      max-width: 60ch;
+      max-width: 520px;
       font-size: 16px;
       color: var(--text-secondary);
       margin-top: 8px;
@@ -484,7 +488,7 @@
     .pr-desc {
       font-size: 15px;
       color: var(--text-secondary);
-      max-width: 62ch;
+      max-width: 540px;
     }
     .pr-status {
       justify-self: end;
@@ -689,7 +693,7 @@
       gap: 10px;
       color: var(--text-secondary);
       font-size: 15.5px;
-      max-width: 66ch;
+      max-width: 540px;
     }
     .exp-bullets li::marker { color: var(--text-muted); }
 
@@ -783,6 +787,7 @@
     .mini-proj-desc {
       font-size: 15px;
       color: var(--text-secondary);
+      max-width: 520px;
     }
     .mini-proj-link {
       justify-self: end;
